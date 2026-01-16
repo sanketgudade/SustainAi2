@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SustainAI – Chat Interface</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #1E40AF;
+      --light-blue: #3B82F6;
+      --sky-blue: #60A5FA;
+      --teal: #0D9488;
+      --white: #FFFFFF;
+      --light-bg: #F0F9FF;
+      --text-dark: #1E293B;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 50%, var(--sky-blue) 100%);
+      background-size: 300% 300%;
+      animation: gradientBG 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn {
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-container {
+      height: calc(100vh - 200px);
+      max-height: 600px;
+    }
+
+    .message {
+      max-width: 85%;
+      margin-bottom: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 1.25rem;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-message {
+      background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+      color: white;
+      margin-left: auto;
+      border-bottom-right-radius: 0.5rem;
+    }
+
+    .bot-message {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-dark);
+      margin-right: auto;
+      border-bottom-left-radius: 0.5rem;
+      border-left: 4px solid var(--light-blue);
+    }
+
+    .typing-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      font-style: italic;
+      color: var(--text-dark);
+    }
+    .typing-indicator span {
+      height: 8px;
+      width: 8px;
+      background: var(--light-blue);
+      border-radius: 50%;
+      display: inline-block;
+      opacity: 0.6;
+    }
+    .typing-indicator span:nth-child(1) { animation: typing 1.2s infinite 0s; }
+    .typing-indicator span:nth-child(2) { animation: typing 1.2s infinite 0.2s; }
+    .typing-indicator span:nth-child(3) { animation: typing 1.2s infinite 0.4s; }
+
+    @keyframes typing {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .suggested-question {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .suggested-question:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Custom scrollbar */
+    .chat-messages::-webkit-scrollbar {
+      width: 8px;
+    }
+    .chat-messages::-webkit-scrollbar-track {
+      background: rgba(59, 130, 246, 0.1);
+      border-radius: 4px;
+    }
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+      border-radius: 4px;
+    }
+
+    /* Message styling improvements */
+    .bot-message strong {
+      color: var(--primary-blue);
+      font-weight: 600;
+      display: block;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.1em;
+    }
+
+    .bot-message em {
+      color: var(--light-blue);
+      font-style: italic;
+    }
+
+    .bot-message ul {
+      margin-left: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bot-message li {
+      margin-bottom: 0.25rem;
+      position: relative;
+    }
+
+    .bot-message li:before {
+      content: "•";
+      color: var(--light-blue);
+      font-weight: bold;
+      display: inline-block;
+      width: 1em;
+      margin-left: -1em;
+    }
+
+    /* Table styling for better readability */
+    .bot-message .table-container {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-radius: 0.5rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    .bot-message table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+    }
+
+    .bot-message th {
+      background-color: var(--light-blue);
+      color: white;
+      padding: 0.75rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .bot-message td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .bot-message tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    @media (max-width: 768px) {
+      .message { max-width: 95%; padding: 1rem; }
+      .chat-container { height: calc(100vh - 200px); max-height: 60vh; }
+      .bot-message table { font-size: 0.8em; }
+      .bot-message th, .bot-message td { padding: 0.5rem; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col text-gray-800 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center p-4 md:p-6 glass m-2 md:m-4 fade-in">
+    <div class="flex items-center gap-2 md:gap-3">
+      <a href="/" class="flex items-center gap-2 md:gap-3">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center text-xl md:text-2xl shadow-lg">
+          <i class="fas fa-leaf text-blue-500"></i>
+        </div>
+        <h1 class="text-xl md:text-3xl font-bold text-white">SustainAI</h1>
+      </a>
+    </div>
+    <div class="flex gap-2 md:gap-6 text-sm md:text-lg font-medium">
+      <a href="/" class="text-white hover:text-blue-200 transition-colors flex items-center gap-1">
+        <i class="fas fa-home"></i> Home
+      </a>
+      <a href="/chat" class="text-white bg-white/20 px-3 py-2 rounded-lg hover:bg-white/30 transition-colors flex items-center gap-1">
+        <i class="fas fa-robot"></i> Chat
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Chat Container -->
+  <main class="flex-1 container mx-auto px-4 py-6 max-w-5xl">
+    <div class="glass p-6 md:p-8 rounded-3xl fade-in">
+      <!-- Chat Header -->
+      <div class="text-center mb-6 md:mb-8">
+        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-seedling text-4xl text-white"></i>
+        </div>
+        <h2 class="text-2xl md:text-4xl font-bold text-white mb-3">SustainAI Chat</h2>
+        <p class="text-white/90 text-base md:text-lg max-w-2xl mx-auto">
+          Your intelligent companion for sustainability research. Ask me about climate change, renewable energy, circular economy, SDGs, and environmental solutions.
+        </p>
+      </div>
+
+      <!-- Suggested Questions -->
+      <div id="suggested-questions" class="mb-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="suggested-question p-4 rounded-xl text-white text-sm text-center cursor-pointer" 
+             onclick="askSuggestedQuestion('Explain the circular economy model and its benefits')">
+          <i class="fas fa-recycle text-lg mb-2 block"></i>
+          Circular Economy
+        </div>
+        <div class="suggested-question p-4 rounded-xl text-white text-sm text-center cursor-pointer"
+             onclick="askSuggestedQuestion('Compare solar energy vs wind energy for sustainability')">
+          <i class="fas fa-bolt text-lg mb-2 block"></i>
+          Energy Comparison
+        </div>
+        <div class="suggested-question p-4 rounded-xl text-white text-sm text-center cursor-pointer"
+             onclick="askSuggestedQuestion('What are the 17 Sustainable Development Goals and their importance?')">
+          <i class="fas fa-bullseye text-lg mb-2 block"></i>
+          SDGs Overview
+        </div>
+        <div class="suggested-question p-4 rounded-xl text-white text-sm text-center cursor-pointer"
+             onclick="askSuggestedQuestion('Difference between climate change mitigation and adaptation')">
+          <i class="fas fa-exchange-alt text-lg mb-2 block"></i>
+          Key Differences
+        </div>
+      </div>
+
+      <!-- Chat Messages Container -->
+      <div id="chat-messages" class="chat-messages chat-container overflow-y-auto mb-6 p-4 bg-white/10 rounded-2xl">
+        <!-- Welcome Message -->
+        <div class="bot-message message">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white shadow-md">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="flex-1">
+              <p class="font-semibold text-blue-600 text-lg">SustainAI</p>
+              <div class="mt-2 space-y-3">
+                <p>Hello! I'm your dedicated sustainability research assistant. I specialize in environmental science, climate solutions, and sustainable development.</p>
+                
+                <strong>I can help you with:</strong>
+                <ul>
+                  <li>Climate change science and mitigation strategies</li>
+                  <li>Renewable energy technologies and transition pathways</li>
+                  <li>Sustainable Development Goals (SDGs) implementation</li>
+                  <li>Circular economy and waste management solutions</li>
+                  <li>Carbon footprint calculation and reduction methods</li>
+                  <li>Environmental policies and green innovations</li>
+                </ul>
+                
+                <p class="text-blue-700 font-medium">What sustainability topic would you like to explore today?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="flex gap-3">
+        <div class="flex-1 relative">
+          <input 
+            type="text" 
+            id="message-input" 
+            placeholder="Ask about sustainability, climate solutions, green tech..." 
+            class="w-full px-5 py-4 rounded-xl bg-white/95 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-800 placeholder-gray-500 pr-12"
+            onkeypress="handleKeyPress(event)"
+          >
+          <i class="fas fa-paper-plane text-gray-400 absolute right-4 top-1/2 transform -translate-y-1/2"></i>
+        </div>
+        <button 
+          id="send-button" 
+          onclick="sendMessage()"
+          class="btn bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-4 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 flex items-center gap-2 shadow-lg"
+        >
+          <i class="fas fa-paper-plane"></i>
+          <span class="hidden md:inline">Send</span>
+        </button>
+        <button 
+          id="clear-button" 
+          onclick="clearChat()"
+          class="btn bg-white/20 text-white px-4 py-4 rounded-xl font-semibold hover:bg-white/30 flex items-center gap-2"
+          title="Clear Chat"
+        >
+          <i class="fas fa-broom"></i>
+        </button>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typing-indicator" class="hidden mt-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white shadow-md">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span class="ml-2 text-sm"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 md:py-8 glass m-2 md:m-4 fade-in mt-8">
+    <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-4 text-sm md:text-base">
+      <a href="/" class="text-white hover:text-blue-200 transition-colors flex items-center gap-1">
+        <i class="fas fa-home"></i> Home
+      </a>
+      <a href="#" class="text-white hover:text-blue-200 transition-colors flex items-center gap-1">
+        <i class="fas fa-shield-alt"></i> Privacy
+      </a>
+      <a href="#" class="text-white hover:text-blue-200 transition-colors flex items-center gap-1">
+        <i class="fas fa-file-contract"></i> Terms
+      </a>
+    </div>
+    <p class="text-white text-sm md:text-base">
+      <i class="fas fa-heart text-red-400"></i> © 2025 SustainAI
+    </p>
+  </footer>
+
+  <script>
+    let currentSessionId = 'session_' + Date.now();
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    function askSuggestedQuestion(question) {
+      document.getElementById('message-input').value = question;
+      sendMessage();
+    }
+
+    async function sendMessage() {
+      const messageInput = document.getElementById('message-input');
+      const message = messageInput.value.trim();
+      
+      if (!message) return;
+
+      // Add user message to chat
+      addMessageToChat(message, 'user');
+      messageInput.value = '';
+
+      // Show typing indicator
+      showTypingIndicator();
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: message,
+            session_id: currentSessionId
+          })
+        });
+
+        const data = await response.json();
+
+        // Hide typing indicator
+        hideTypingIndicator();
+
+        if (response.ok) {
+          addMessageToChat(data.response, 'bot');
+        } else {
+          addMessageToChat(data.error || 'Sorry, I encountered an error. Please try again.', 'bot');
+        }
+      } catch (error) {
+        hideTypingIndicator();
+        addMessageToChat('Sorry, I am currently unavailable. Please check your connection and try again.', 'bot');
+      }
+    }
+
+    function addMessageToChat(message, sender) {
+      const chatMessages = document.getElementById('chat-messages');
+      const messageDiv = document.createElement('div');
+      
+      if (sender === 'user') {
+        messageDiv.className = 'message user-message';
+        messageDiv.innerHTML = `
+          <div class="flex items-start gap-3 justify-end">
+            <div class="text-right">
+              <p class="font-semibold text-blue-100">You</p>
+              <div class="mt-1">${formatMessage(message)}</div>
+            </div>
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-blue-600 shadow-md">
+              <i class="fas fa-user-tie"></i>
+            </div>
+          </div>
+        `;
+      } else {
+        messageDiv.className = 'message bot-message';
+        messageDiv.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white shadow-md">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="flex-1">
+              <p class="font-semibold text-blue-600 text-lg">SustainAI</p>
+              <div class="mt-2">${formatMessage(message)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function formatMessage(text) {
+      // First clean any HTML tags that might be in the text
+      let cleanedText = text.replace(/<[^>]*>/g, '');
+      
+      // Handle table formatting (only if absolutely necessary)
+      if (cleanedText.includes('|') && cleanedText.includes('---')) {
+        return formatTable(cleanedText);
+      }
+      
+      // Convert formatting to clean HTML with proper bullet points
+      let formatted = cleanedText
+        .replace(/\n/g, '<br>')
+        .replace(/(^|\n)([0-9]+\.\s+[A-Z][^:\n]*)(?=\n|$)/g, '$1<strong>$2</strong>')
+        .replace(/(^|\n)([A-Z][A-Za-z &]+:)(\s|$)/g, '$1<strong>$2</strong>$3')
+        .replace(/(^|\n)([A-Z][A-Za-z ]+)(\n|$)/g, '$1<strong>$2</strong>$3')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        // Convert various bullet point formats to proper HTML lists
+        .replace(/•\s*(.*?)(<br>|$)/g, '<li>$1</li>')
+        .replace(/(<li>.*?<\/li>)+/g, '<ul class="my-2">$&</ul>')
+        .replace(/<\/ul>\s*<ul/g, '')
+        .replace(/(^|\n)Example:\s*(.*?)(?=\n\n|\n[A-Z]|$)/g, '$1<em>Example: $2</em>')
+        .replace(/(^|\n)Note:\s*(.*?)(?=\n\n|\n[A-Z]|$)/g, '$1<em>Note: $2</em>');
+
+      return formatted;
+    }
+
+    function formatTable(text) {
+      const lines = text.split('\n').filter(line => line.trim() !== '');
+      let inTable = false;
+      let tableRows = [];
+      let result = '';
+
+      for (let line of lines) {
+        if (line.includes('|') && line.includes('---')) {
+          inTable = true;
+          continue;
+        }
+        
+        if (inTable && line.includes('|')) {
+          tableRows.push(line.split('|').map(cell => cell.trim()).filter(cell => cell !== ''));
+        } else if (inTable && !line.includes('|')) {
+          inTable = false;
+          result += createTableHTML(tableRows);
+          result += line + '<br>';
+        } else if (!inTable) {
+          result += line + '<br>';
+        }
+      }
+
+      // If we're still in a table at the end
+      if (inTable && tableRows.length > 0) {
+        result += createTableHTML(tableRows);
+      }
+
+      return result;
+    }
+
+    function createTableHTML(rows) {
+      if (rows.length === 0) return '';
+      
+      let tableHTML = '<div class="table-container"><table>';
+      
+      // Add header row
+      if (rows.length > 0) {
+        tableHTML += '<thead><tr>';
+        rows[0].forEach(cell => {
+          tableHTML += `<th>${cell}</th>`;
+        });
+        tableHTML += '</tr></thead>';
+      }
+      
+      // Add data rows
+      tableHTML += '<tbody>';
+      for (let i = 1; i < rows.length; i++) {
+        tableHTML += '<tr>';
+        rows[i].forEach(cell => {
+          tableHTML += `<td>${cell}</td>`;
+        });
+        tableHTML += '</tr>';
+      }
+      tableHTML += '</tbody></table></div>';
+      
+      return tableHTML;
+    }
+
+    function showTypingIndicator() {
+      document.getElementById('typing-indicator').classList.remove('hidden');
+      document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+    }
+
+    function hideTypingIndicator() {
+      document.getElementById('typing-indicator').classList.add('hidden');
+    }
+
+    async function clearChat() {
+      if (confirm('Are you sure you want to clear the chat history?')) {
+        try {
+          const response = await fetch('/api/clear_chat', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              session_id: currentSessionId
+            })
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.innerHTML = `
+              <div class="bot-message message">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white shadow-md">
+                    <i class="fas fa-robot"></i>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-semibold text-blue-600 text-lg">SustainAI</p>
+                    <div class="mt-2 space-y-3">
+                      <p>Hello! I'm your dedicated sustainability research assistant. I specialize in environmental science, climate solutions, and sustainable development.</p>
+                      <strong>I can help you with:</strong>
+                      <ul>
+                        <li>Climate change science and mitigation strategies</li>
+                        <li>Renewable energy technologies and transition pathways</li>
+                        <li>Sustainable Development Goals (SDGs) implementation</li>
+                        <li>Circular economy and waste management solutions</li>
+                        <li>Carbon footprint calculation and reduction methods</li>
+                        <li>Environmental policies and green innovations</li>
+                      </ul>
+                      <p class="text-blue-700 font-medium">What sustainability topic would you like to explore today?</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            // Generate new session ID
+            currentSessionId = 'session_' + Date.now();
+          } else {
+            alert('Failed to clear chat. Please try again.');
+          }
+        } catch (error) {
+          alert('Failed to clear chat. Please try again.');
+        }
+      }
+    }
+
+    // Focus on input when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('message-input').focus();
+    });
+  </script>
+</body>
+</html>

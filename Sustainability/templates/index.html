@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SustainAI – Your Sustainability Research Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #1E40AF;
+      --light-blue: #3B82F6;
+      --sky-blue: #60A5FA;
+      --teal: #0D9488;
+      --white: #FFFFFF;
+      --light-bg: #F0F9FF;
+      --text-dark: #1E293B;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 50%, var(--sky-blue) 100%);
+      background-size: 300% 300%;
+      animation: gradientBG 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glassmorphism effect */
+    .glass {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Button animation */
+    .btn {
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fish animations */
+    .fish {
+      position: absolute;
+      font-size: 2rem;
+      z-index: 1;
+      opacity: 0.8;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    /* Fish 1 - Slow and steady (Right to Left) */
+    .fish-1 {
+      animation: swimFish1 25s linear infinite;
+      top: 40%;
+    }
+
+    @keyframes swimFish1 {
+      0% { left: 100%; }
+      100% { left: -50px; }
+    }
+
+    /* Fish 2 - Wavy movement (Right to Left) */
+    .fish-2 {
+      animation: swimFish2 30s infinite ease-in-out;
+      top: 60%;
+    }
+
+    @keyframes swimFish2 {
+      0% { left: 100%; transform: translateY(0); }
+      20% { left: 80%; transform: translateY(8px); }
+      40% { left: 60%; transform: translateY(-6px); }
+      60% { left: 40%; transform: translateY(10px); }
+      80% { left: 20%; transform: translateY(-4px); }
+      100% { left: -50px; transform: translateY(0); }
+    }
+
+    /* Fish 3 - Quick and darting (Right to Left) */
+    .fish-3 {
+      animation: swimFish3 20s infinite ease-in-out;
+      top: 30%;
+    }
+
+    @keyframes swimFish3 {
+      0% { left: 100%; transform: translateY(0); }
+      15% { left: 85%; transform: translateY(15px); }
+      30% { left: 70%; transform: translateY(-10px); }
+      45% { left: 55%; transform: translateY(8px); }
+      60% { left: 40%; transform: translateY(-12px); }
+      75% { left: 25%; transform: translateY(5px); }
+      90% { left: 10%; transform: translateY(-8px); }
+      100% { left: -50px; transform: translateY(0); }
+    }
+
+    /* Additional fish animations */
+    .fish-4 {
+      animation: swimFish4 28s infinite linear;
+      top: 50%;
+      animation-delay: 5s;
+    }
+
+    @keyframes swimFish4 {
+      0% { left: 100%; transform: translateY(0); }
+      25% { left: 75%; transform: translateY(-8px); }
+      50% { left: 50%; transform: translateY(0); }
+      75% { left: 25%; transform: translateY(6px); }
+      100% { left: -50px; transform: translateY(0); }
+    }
+
+    .fish-5 {
+      animation: swimFish5 22s infinite ease-in-out;
+      top: 70%;
+      animation-delay: 10s;
+    }
+
+    @keyframes swimFish5 {
+      0% { left: 100%; transform: translateY(0); }
+      20% { left: 80%; transform: translateY(-5px); }
+      40% { left: 60%; transform: translateY(7px); }
+      60% { left: 40%; transform: translateY(-3px); }
+      80% { left: 20%; transform: translateY(4px); }
+      100% { left: -50px; transform: translateY(0); }
+    }
+
+    /* Feature card hover effect */
+    .feature-card {
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(59, 130, 246, 0.1);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, var(--light-blue), var(--primary-blue));
+      border-radius: 4px;
+    }
+
+    /* Wave animation for sections */
+    .wave-divider {
+      position: relative;
+      height: 80px;
+      overflow: hidden;
+      background: linear-gradient(to top, rgba(13, 148, 136, 0.7), rgba(59, 130, 246, 0.5));
+    }
+    
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="%23ffffff" opacity=".25"/></svg>');
+      background-size: 1200px 80px;
+      animation: wave 12s linear infinite;
+    }
+
+    @keyframes wave {
+      0% { background-position-x: 0; }
+      100% { background-position-x: 1200px; }
+    }
+
+    /* Mobile optimizations */
+    @media (max-width: 768px) {
+      .fish {
+        font-size: 1.5rem;
+      }
+      
+      .wave-divider {
+        height: 60px;
+      }
+      
+      .wave {
+        height: 60px;
+        background-size: 1200px 60px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .fish {
+        font-size: 1.2rem;
+      }
+      
+      .wave-divider {
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col text-gray-800 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center p-4 md:p-6 glass m-2 md:m-4 fade-in">
+    <div class="flex items-center gap-2 md:gap-3">
+      <div class="w-8 h-8 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center text-lg md:text-2xl shadow-lg">🌍</div>
+      <h1 class="text-xl md:text-3xl font-bold text-white">SustainAI</h1>
+    </div>
+    <div class="flex gap-2 md:gap-6 text-sm md:text-lg font-medium">
+      <a href="#" class="text-white hover:text-blue-200 transition-colors">Home</a>
+      <a href="#about" class="text-white hover:text-blue-200 transition-colors">About</a>
+      <a href="#team" class="text-white hover:text-blue-200 transition-colors">Team</a>
+      <a href="#notes" class="text-white hover:text-blue-200 transition-colors">Notes</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="flex flex-col md:flex-row justify-center items-center flex-1 px-4 md:px-20 fade-in py-8 md:py-10">
+    <div class="md:w-1/2 space-y-4 md:space-y-6">
+      <h2 class="text-3xl md:text-5xl font-bold text-white leading-tight drop-shadow-md text-center md:text-left">
+        Empowering Students for a <span class="text-blue-200">Sustainable Future</span>
+      </h2>
+      <p class="text-base md:text-xl text-white/90 leading-relaxed text-center md:text-left">
+        SustainAI is an intelligent chatbot designed to assist students and researchers in exploring topics related to sustainability, smart systems, and the environment — from climate change to circular economy models.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 md:gap-4 pt-4 justify-center md:justify-start">
+        <a href="chat.html" class="btn bg-white text-blue-600 px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold text-base md:text-lg hover:bg-blue-50 flex items-center justify-center gap-2">
+          <span>🌱</span> Try SustainAI Now
+        </a>
+        <a href="#features" class="btn bg-white/20 text-white px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold text-base md:text-lg border border-white/30 hover:bg-white/30 flex items-center justify-center gap-2">
+          <span>📚</span> Learn More
+        </a>
+      </div>
+    </div>
+
+    <div class="md:w-1/2 flex justify-center mt-8 md:mt-0">
+      <div class="glass p-6 md:p-8 rounded-3xl relative overflow-hidden w-full max-w-xs md:max-w-none">
+        <img src="{{ url_for('static', filename='images/SS1.png') }}" alt="Sustainability" class="w-48 h-48 md:w-80 md:h-80 object-contain relative z-10 mx-auto">
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave Divider with Fishes -->
+  <div class="wave-divider">
+    <!-- Multiple Fishes -->
+    <div class="fish fish-1" style="animation-delay: 0s;">🐟</div>
+    
+    <div class="fish fish-3" style="animation-delay: 5s;">🐡</div>
+    
+    <div class="fish fish-5" style="animation-delay: 7;">🐠</div>
+    
+    <div class="wave"></div>
+  </div>
+
+  <!-- Features Section -->
+  <section id="features" class="py-12 md:py-16 px-4 md:px-20 fade-in bg-white">
+    <div class="text-center mb-8 md:mb-12">
+      <h2 class="text-2xl md:text-4xl font-bold text-blue-600 mb-4">Why Choose SustainAI?</h2>
+      <p class="text-base md:text-xl text-gray-600 max-w-2xl mx-auto">Our platform offers comprehensive tools and resources to support your sustainability research journey.</p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+      <div class="glass p-6 md:p-8 rounded-2xl feature-card text-center border border-blue-100">
+        <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500/20 rounded-full flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-6">🌍</div>
+        <h3 class="text-xl md:text-2xl font-bold text-blue-600 mb-3 md:mb-4">Comprehensive Knowledge</h3>
+        <p class="text-sm md:text-base text-gray-700">Access information on all sustainability domains from climate science to green technologies.</p>
+      </div>
+      
+      <div class="glass p-6 md:p-8 rounded-2xl feature-card text-center border border-blue-100">
+        <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500/20 rounded-full flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-6">🤖</div>
+        <h3 class="text-xl md:text-2xl font-bold text-blue-600 mb-3 md:mb-4">AI-Powered Assistant</h3>
+        <p class="text-sm md:text-base text-gray-700">Get instant answers to your sustainability questions with our intelligent chatbot.</p>
+      </div>
+      
+      <div class="glass p-6 md:p-8 rounded-2xl feature-card text-center border border-blue-100">
+        <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-500/20 rounded-full flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4 md:mb-6">📊</div>
+        <h3 class="text-xl md:text-2xl font-bold text-blue-600 mb-3 md:mb-4">Research Resources</h3>
+        <p class="text-sm md:text-base text-gray-700">Find curated case studies, SDG references, and the latest sustainability research.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-12 md:py-16 px-4 md:px-20 fade-in bg-blue-50">
+    <div class="glass p-6 md:p-10 rounded-3xl border border-blue-100">
+      <h2 class="text-2xl md:text-4xl font-bold text-blue-600 mb-6 text-center">About SustainAI</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-center">
+        <div>
+          <p class="text-base md:text-lg text-gray-700 mb-4 md:mb-6">
+            SustainAI is an innovative platform designed to support students, researchers, and educators in the field of sustainability. Our mission is to make sustainability knowledge accessible and actionable for everyone.
+          </p>
+          <p class="text-base md:text-lg text-gray-700 mb-6">
+            With modules covering everything from basic sustainability principles to advanced smart technologies, SustainAI serves as your comprehensive guide to creating a more sustainable future.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <div class="bg-blue-500/10 p-4 rounded-xl">
+              <h4 class="font-bold text-blue-600 text-base md:text-lg">4 Modules</h4>
+              <p class="text-gray-600 text-sm">Comprehensive coverage</p>
+            </div>
+            <div class="bg-blue-500/10 p-4 rounded-xl">
+              <h4 class="font-bold text-blue-600 text-base md:text-lg">17 SDGs</h4>
+              <p class="text-gray-600 text-sm">Detailed references</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center mt-6 md:mt-0">
+          <div class="bg-gradient-to-br from-blue-400 to-teal-500 p-1 rounded-2xl">
+            <div class="bg-white p-4 md:p-6 rounded-xl">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Sustainable_Development_Goals.png" alt="Eco Innovation" class="w-48 h-48 md:w-64 md:h-64 object-contain">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="py-12 md:py-16 px-4 md:px-20 fade-in bg-white">
+    <div class="text-center mb-8 md:mb-12">
+      <h2 class="text-2xl md:text-4xl font-bold text-blue-600 mb-4">Our Team</h2>
+      <p class="text-base md:text-xl text-gray-600">Passionate individuals dedicated to sustainability education</p>
+    </div>
+
+    <div class="flex justify-center items-start pt-8 bg-gray-50">
+      <div class="glass p-6 md:p-8 rounded-2xl text-center feature-card border border-blue-100 shadow-lg">
+        <div class="w-16 h-16 md:w-24 md:h-24 bg-blue-500/20 rounded-full flex items-center justify-center text-2xl md:text-3xl mx-auto mb-4">
+          👨‍💻
+        </div>
+        <h3 class="text-xl md:text-2xl font-bold text-blue-600 mb-2">Sanket Gudade</h3>
+        <p class="text-sm md:text-base text-gray-700 font-medium mb-2">Lead Developer</p>
+        <p class="text-xs md:text-sm text-gray-600">
+          Passionate about creating technology solutions for sustainability challenges.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notes Section -->
+  <section id="notes" class="py-12 md:py-16 px-4 md:px-20 fade-in bg-white">
+    <div class="text-center mb-8 md:mb-12">
+      <h2 class="text-2xl md:text-4xl font-bold text-blue-600 mb-4">Learning Resources</h2>
+      <p class="text-base md:text-xl text-gray-600">Explore our curated sustainability notes and materials</p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      <div class="glass p-6 md:p-8 rounded-2xl feature-card border border-blue-100">
+        <h3 class="text-xl md:text-2xl font-bold text-blue-600 mb-4 flex items-center gap-3">
+          <span>📘</span> Module I: Introduction to Smart and Sustainable Systems
+        </h3>
+        <ul class="space-y-3 text-gray-700 text-sm md:text-base">
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Definition, scope, and applications of sustainability</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Three pillars: Environmental, Economic, Social</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Sustainable Development Goals (SDGs) overview</span>
+          </li>
+        </ul>
+        <button 
+          class="mt-6 bg-blue-500 text-white px-4 py-2 md:px-6 md:py-3 rounded-xl font-medium btn flex items-center gap-2 text-sm md:text-base"
+          onclick="window.location.href='Unit1.html'">
+          <span>📖</span> Access Notes
+        </button>
+      </div>
+      
+      <div class="glass p-6 md:p-8 rounded-2xl feature-card border border-blue-100">
+        <h3 class="text-xl md:text-2xl font-bold text-blue-600 mb-4 flex items-center gap-3">
+          <span>📗</span> Module II: Sustainability in Practice
+        </h3>
+        <ul class="space-y-3 text-gray-700 text-sm md:text-base">
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Environmental KPIs and footprint calculations</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Circular economy models</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Case studies and implementation tools</span>
+          </li>
+        </ul>
+        <button 
+          class="mt-6 bg-blue-500 text-white px-4 py-2 md:px-6 md:py-3 rounded-xl font-medium btn flex items-center gap-2 text-sm md:text-base"
+          onclick="window.location.href='Unit2.html'">
+          <span>📖</span> Access Notes
+        </button>
+      </div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mt-8">
+      <div class="glass p-6 md:p-8 rounded-2xl feature-card border border-blue-100">
+        <h3 class="text-xl md:text-2xl font-bold text-blue-600 mb-4 flex items-center gap-3">
+          <span>📘</span> Module III: Climate Change and Sustainable Development
+        </h3>
+        <ul class="space-y-3 text-gray-700 text-sm md:text-base">
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Definition and basic concepts</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Historical context and scientific foundation</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Causes of Climate Change</span>
+          </li>
+        </ul>
+        <button 
+          class="mt-6 bg-blue-500 text-white px-4 py-2 md:px-6 md:py-3 rounded-xl font-medium btn flex items-center gap-2 text-sm md:text-base"
+          onclick="window.location.href='Unit3.html'">
+          <span>📖</span> Access Notes
+        </button>
+      </div>
+      
+      <div class="glass p-6 md:p-8 rounded-2xl feature-card border border-blue-100">
+        <h3 class="text-xl md:text-2xl font-bold text-blue-600 mb-4 flex items-center gap-3">
+          <span>📗</span> Module IV: Competitive and Dynamic Programming
+        </h3>
+        <ul class="space-y-3 text-gray-700 text-sm md:text-base">
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Smart Technologies for disaster managements</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Air Quality Management</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-blue-500 mt-1">•</span>
+            <span>Smart Technologies for environment management</span>
+          </li>
+        </ul>
+        <button 
+          class="mt-6 bg-blue-500 text-white px-4 py-2 md:px-6 md:py-3 rounded-xl font-medium btn flex items-center gap-2 text-sm md:text-base"
+          onclick="window.location.href='Unit4.html'">
+          <span>📖</span> Access Notes
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-12 md:py-16 px-4 md:px-20 fade-in bg-gradient-to-br from-blue-600 to-blue-800">
+    <div class="glass p-8 md:p-12 rounded-3xl text-center border border-white/20">
+      <h2 class="text-2xl md:text-4xl font-bold text-white mb-4 md:mb-6">Ready to Explore Sustainability?</h2>
+      <p class="text-base md:text-xl text-white/90 mb-6 md:mb-8 max-w-2xl mx-auto">
+        Join thousands of students and researchers using SustainAI to advance their sustainability knowledge and projects.
+      </p>
+      <a href="chat.html" class="btn bg-white text-blue-600 px-8 py-3 md:px-10 md:py-4 rounded-xl font-semibold text-base md:text-lg hover:bg-blue-50 inline-flex items-center justify-center gap-3">
+        <span>🚀</span> Start Your Sustainability Journey
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 md:py-8 glass m-2 md:m-4 fade-in mt-auto">
+    <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-4 text-sm md:text-base">
+      <a href="#" class="text-black hover:text-blue-600 transition-colors">Privacy Policy</a>
+      <a href="#" class="text-black hover:text-blue-600 transition-colors">Terms of Service</a>
+      <a href="#" class="text-black hover:text-blue-600 transition-colors">Contact Us</a>
+    </div>
+    <p class="text-black text-sm md:text-base">© 2025 SustainAI | Designed with  by Pillu & Team</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIT 4 - Smart Technologies for Environment Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #1E40AF;
+      --light-blue: #3B82F6;
+      --teal: #0D9488;
+      --green: #10B981;
+      --dark-green: #047857;
+      --orange: #F59E0B;
+      --red: #EF4444;
+      --purple: #8B5CF6;
+      --white: #FFFFFF;
+      --light-bg: #F0F9FF;
+      --text-dark: #1E293B;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8fafc;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--teal) 100%);
+      color: white;
+      padding: 2rem 0;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .module-title {
+      font-weight: 700;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .card {
+      border-radius: 15px;
+      border: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      font-weight: 600;
+      border-radius: 15px 15px 0 0 !important;
+      padding: 1rem 1.5rem;
+    }
+
+    .topic-section {
+      background-color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .definition-box {
+      background-color: var(--light-bg);
+      border-left: 4px solid var(--light-blue);
+      padding: 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.5rem 0;
+    }
+
+    .example-box {
+      background-color: #f0fdf4;
+      border-left: 4px solid var(--green);
+      padding: 1rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .tech-box {
+      background-color: #f3f4f6;
+      border-left: 4px solid var(--purple);
+      padding: 1rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .nav-pills .nav-link {
+      border-radius: 10px;
+      margin: 0.25rem;
+      font-weight: 500;
+    }
+
+    .nav-pills .nav-link.active {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+    }
+
+    .sector-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--teal);
+    }
+
+    .image-container {
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s ease;
+    }
+
+    .image-container:hover img {
+      transform: scale(1.05);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .comparison-table th {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .comparison-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .topic-nav {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+    }
+
+    .tech-card {
+      border-top: 4px solid;
+      height: 100%;
+    }
+
+    .water-tech {
+      border-color: var(--light-blue);
+    }
+
+    .waste-tech {
+      border-color: var(--orange);
+    }
+
+    .air-tech {
+      border-color: var(--teal);
+    }
+
+    .energy-tech {
+      border-color: var(--green);
+    }
+
+    .disaster-tech {
+      border-color: var(--red);
+    }
+
+    .case-study {
+      border-left: 4px solid var(--purple);
+      padding-left: 1rem;
+      margin: 1rem 0;
+    }
+
+    .tech-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0.25rem;
+    }
+
+    .iot-badge {
+      background-color: #dbeafe;
+      color: var(--light-blue);
+    }
+
+    .ai-badge {
+      background-color: #f3e8ff;
+      color: var(--purple);
+    }
+
+    .sensor-badge {
+      background-color: #dcfce7;
+      color: var(--green);
+    }
+
+    .bigdata-badge {
+      background-color: #fef3c7;
+      color: var(--orange);
+    }
+
+    @media (max-width: 768px) {
+      .topic-nav {
+        position: static;
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header class="header-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="module-title display-4">Module IV: Smart Technologies for Environment Management</h1>
+          <p class="lead">Competitive and Dynamic Programming for Sustainable Solutions</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <i class="fas fa-microchip display-1"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container my-5">
+    <div class="row">
+      <!-- Navigation -->
+      <div class="col-lg-3">
+        <div class="card topic-nav">
+          <div class="card-header">
+            <i class="fas fa-list me-2"></i>Topic Navigation
+          </div>
+          <div class="card-body p-0">
+            <div class="nav flex-column nav-pills p-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+              <button class="nav-link active" id="v-pills-intro-tab" data-bs-toggle="pill" data-bs-target="#v-pills-intro" type="button" role="tab">Introduction</button>
+              <button class="nav-link" id="v-pills-water-tab" data-bs-toggle="pill" data-bs-target="#v-pills-water" type="button" role="tab">Water Management</button>
+              <button class="nav-link" id="v-pills-waste-tab" data-bs-toggle="pill" data-bs-target="#v-pills-waste" type="button" role="tab">Waste Management</button>
+              <button class="nav-link" id="v-pills-air-tab" data-bs-toggle="pill" data-bs-target="#v-pills-air" type="button" role="tab">Air Quality Management</button>
+              <button class="nav-link" id="v-pills-energy-tab" data-bs-toggle="pill" data-bs-target="#v-pills-energy" type="button" role="tab">Energy Management</button>
+              <button class="nav-link" id="v-pills-cases-tab" data-bs-toggle="pill" data-bs-target="#v-pills-cases" type="button" role="tab">Case Studies</button>
+              <button class="nav-link" id="v-pills-disaster-tab" data-bs-toggle="pill" data-bs-target="#v-pills-disaster" type="button" role="tab">Disaster Management</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="col-lg-9">
+        <div class="tab-content" id="v-pills-tabContent">
+          <!-- Introduction -->
+          <div class="tab-pane fade show active" id="v-pills-intro" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-robot me-2"></i>Smart Technologies for Environment Management</h2>
+              
+              <div class="definition-box">
+                <p><strong>Definition:</strong> Smart environmental technologies integrate IoT sensors, AI, data analytics, and automation to monitor, manage, and optimize environmental resources and systems.</p>
+                <p class="mb-0">These technologies enable real-time decision-making, predictive analytics, and automated responses to environmental challenges.</p>
+              </div>
+              
+              <h3 class="mb-4">Core Technologies</h3>
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-satellite-dish display-1 text-primary mb-3"></i>
+                      <h5>Internet of Things (IoT)</h5>
+                      <p>Network of interconnected sensors and devices collecting real-time environmental data</p>
+                      <div class="tech-box">
+                        <p><strong>Applications:</strong> Smart meters, environmental sensors, connected infrastructure</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-brain display-1 text-purple mb-3"></i>
+                      <h5>Artificial Intelligence & Machine Learning</h5>
+                      <p>AI algorithms analyze environmental data for predictions and optimization</p>
+                      <div class="tech-box">
+                        <p><strong>Applications:</strong> Predictive maintenance, pattern recognition, automated control</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-database display-1 text-warning mb-3"></i>
+                      <h5>Big Data Analytics</h5>
+                      <p>Processing large volumes of environmental data to extract insights</p>
+                      <div class="tech-box">
+                        <p><strong>Applications:</strong> Trend analysis, resource optimization, performance monitoring</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-cloud display-1 text-info mb-3"></i>
+                      <h5>Cloud Computing</h5>
+                      <p>Centralized data storage and processing for environmental management systems</p>
+                      <div class="tech-box">
+                        <p><strong>Applications:</strong> Remote monitoring, scalable analytics, collaborative platforms</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4">Benefits of Smart Environmental Technologies</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-chart-line me-2"></i>Operational Efficiency
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>Real-time monitoring and control</li>
+                        <li>Predictive maintenance</li>
+                        <li>Automated resource optimization</li>
+                        <li>Reduced operational costs</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-leaf me-2"></i>Environmental Impact
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>Reduced resource consumption</li>
+                        <li>Lower carbon emissions</li>
+                        <li>Improved pollution control</li>
+                        <li>Enhanced sustainability</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Water Management -->
+          <div class="tab-pane fade" id="v-pills-water" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-tint me-2"></i>Smart Technologies for Water Management</h2>
+              
+              <div class="row">
+                <div class="col-md-8">
+                  <p>Smart water management uses digital technologies to optimize water distribution, reduce losses, improve quality, and ensure sustainable usage.</p>
+                  
+                  <h4 class="mt-4">Key Technologies</h4>
+                  <div class="tech-box">
+                    <h6><i class="fas fa-water me-2"></i>Smart Water Meters</h6>
+                    <p class="mb-0">IoT-enabled meters providing real-time consumption data and leak detection</p>
+                    <span class="tech-badge iot-badge">IoT</span>
+                    <span class="tech-badge sensor-badge">Sensors</span>
+                  </div>
+                  
+                  <div class="tech-box">
+                    <h6><i class="fas fa-filter me-2"></i>Water Quality Monitoring</h6>
+                    <p class="mb-0">Sensors measuring pH, turbidity, chlorine levels, and contaminants in real-time</p>
+                    <span class="tech-badge sensor-badge">Sensors</span>
+                    <span class="tech-badge ai-badge">AI Analytics</span>
+                  </div>
+                  
+                  <div class="tech-box">
+                    <h6><i class="fas fa-map-marked-alt me-2"></i>GIS-based Water Management</h6>
+                    <p class="mb-0">Geographic Information Systems for mapping water resources and infrastructure</p>
+                    <span class="tech-badge bigdata-badge">Big Data</span>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1545562342-79d70e5ab3c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Smart Water Management" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4 mt-5">Applications and Benefits</h3>
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Application</th>
+                    <th>Technology Used</th>
+                    <th>Benefits</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Leak Detection</td>
+                    <td>Acoustic sensors, pressure monitors, AI algorithms</td>
+                    <td>Reduces water loss by 15-25%, prevents infrastructure damage</td>
+                  </tr>
+                  <tr>
+                    <td>Smart Irrigation</td>
+                    <td>Soil moisture sensors, weather data, automated controls</td>
+                    <td>Saves 30-50% water in agriculture, improves crop yield</td>
+                  </tr>
+                  <tr>
+                    <td>Water Treatment</td>
+                    <td>Real-time quality monitoring, automated chemical dosing</td>
+                    <td>Ensures safe drinking water, reduces treatment costs</td>
+                  </tr>
+                  <tr>
+                    <td>Demand Management</td>
+                    <td>Smart meters, consumption analytics, pricing models</td>
+                    <td>Reduces peak demand, promotes conservation</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <div class="example-box">
+                <h5><i class="fas fa-city me-2"></i>Case Example: Singapore's SMART Water Management</h5>
+                <p class="mb-0">Singapore uses a comprehensive network of sensors, AI, and data analytics to manage its water resources, achieving one of the lowest water loss rates globally (5% compared to global average of 35%).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Waste Management -->
+          <div class="tab-pane fade" id="v-pills-waste" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-recycle me-2"></i>Smart Technologies for Waste Management</h2>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card tech-card waste-tech h-100">
+                    <div class="card-body">
+                      <h4><i class="fas fa-trash-alt me-2"></i>Smart Collection Systems</h4>
+                      <p>IoT sensors in bins monitor fill levels and optimize collection routes.</p>
+                      <div class="tech-box">
+                        <p><strong>Technologies:</strong> Ultrasonic sensors, GPS, route optimization algorithms</p>
+                      </div>
+                      <div class="example-box">
+                        <p><strong>Impact:</strong> Reduces collection costs by 30-40% and fuel consumption by 20%</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card tech-card waste-tech h-100">
+                    <div class="card-body">
+                      <h4><i class="fas fa-sort me-2"></i>Automated Sorting</h4>
+                      <p>AI and robotics for efficient waste segregation and recycling.</p>
+                      <div class="tech-box">
+                        <p><strong>Technologies:</strong> Computer vision, robotic arms, machine learning</p>
+                      </div>
+                      <div class="example-box">
+                        <p><strong>Impact:</strong> Increases recycling rates by 50-70% and reduces contamination</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4 mt-5">Advanced Waste-to-Energy Technologies</h3>
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-bolt display-1 text-warning mb-3"></i>
+                      <h5>Plasma Gasification</h5>
+                      <p>High-temperature conversion of waste to syngas for electricity generation</p>
+                      <span class="tech-badge iot-badge">IoT Monitoring</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-gas-pump display-1 text-success mb-3"></i>
+                      <h5>Anaerobic Digestion</h5>
+                      <p>Biological process converting organic waste to biogas and fertilizer</p>
+                      <span class="tech-badge sensor-badge">Sensor Control</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-fire display-1 text-danger mb-3"></i>
+                      <h5>Pyrolysis</h5>
+                      <p>Thermal decomposition of waste in absence of oxygen to produce bio-oil</p>
+                      <span class="tech-badge ai-badge">AI Optimization</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="alert alert-success mt-4">
+                <h5><i class="fas fa-chart-bar me-2"></i>Smart Waste Management Impact</h5>
+                <p class="mb-0">Cities implementing smart waste technologies have reported 40-60% reduction in operational costs, 30% increase in recycling rates, and significant reduction in environmental pollution.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Air Quality Management -->
+          <div class="tab-pane fade" id="v-pills-air" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-wind me-2"></i>Smart Technologies for Air Quality Management</h2>
+              
+              <div class="definition-box">
+                <p><strong>Objective:</strong> Monitor, analyze, and control air pollution using advanced sensor networks, predictive modeling, and automated intervention systems.</p>
+              </div>
+              
+              <h3 class="mb-4">Air Quality Monitoring Technologies</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card tech-card air-tech h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-satellite me-2"></i>Satellite Monitoring</h5>
+                      <p>Remote sensing of atmospheric pollutants over large areas</p>
+                      <div class="tech-box">
+                        <p><strong>Parameters:</strong> Aerosol optical depth, NO₂, SO₂, CO concentrations</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card tech-card air-tech h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-sensor me-2"></i>Ground-based Sensor Networks</h5>
+                      <p>Dense networks of low-cost sensors for hyperlocal air quality data</p>
+                      <div class="tech-box">
+                        <p><strong>Parameters:</strong> PM2.5, PM10, O₃, NO₂, CO, temperature, humidity</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4 mt-5">Pollution Control and Mitigation</h3>
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Technology</th>
+                    <th>Application</th>
+                    <th>Effectiveness</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Smart Traffic Management</td>
+                    <td>Reduces vehicular emissions through optimized flow</td>
+                    <td>Reduces traffic pollution by 20-30% in urban areas</td>
+                  </tr>
+                  <tr>
+                    <td>Industrial Emission Control</td>
+                    <td>Real-time monitoring and automated scrubber systems</td>
+                    <td>Reduces industrial emissions by 40-60%</td>
+                  </tr>
+                  <tr>
+                    <td>Green Infrastructure</td>
+                    <td>Urban forests, green walls, and pollution-absorbing materials</td>
+                    <td>Reduces local PM2.5 levels by 10-20%</td>
+                  </tr>
+                  <tr>
+                    <td>Air Purification Systems</td>
+                    <td>Smart HVAC with advanced filtration and monitoring</td>
+                    <td>Improves indoor air quality by 50-70%</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-info text-white">
+                      <i class="fas fa-brain me-2"></i>Predictive Air Quality Modeling
+                    </div>
+                    <div class="card-body">
+                      <p>AI algorithms predict air pollution levels based on weather patterns, traffic data, and industrial activity.</p>
+                      <div class="example-box">
+                        <p><strong>Application:</strong> Early warning systems for vulnerable populations</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-warning text-white">
+                      <i class="fas fa-mobile-alt me-2"></i>Public Awareness Platforms
+                    </div>
+                    <div class="card-body">
+                      <p>Mobile apps and digital platforms providing real-time air quality information and health recommendations.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> India's SAFAR-Air mobile application</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Energy Management -->
+          <div class="tab-pane fade" id="v-pills-energy" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-bolt me-2"></i>Smart Technologies for Energy Management</h2>
+              
+              <div class="row">
+                <div class="col-md-8">
+                  <p>Smart energy systems integrate renewable sources, storage, and demand management through digital technologies for optimal efficiency and sustainability.</p>
+                  
+                  <h4 class="mt-4">Smart Grid Technologies</h4>
+                  <div class="tech-box">
+                    <h6><i class="fas fa-charging-station me-2"></i>Advanced Metering Infrastructure</h6>
+                    <p class="mb-0">Smart meters providing real-time consumption data and two-way communication</p>
+                  </div>
+                  
+                  <div class="tech-box">
+                    <h6><i class="fas fa-solar-panel me-2"></i>Distributed Energy Resources</h6>
+                    <p class="mb-0">Integration of rooftop solar, wind, and energy storage into the grid</p>
+                  </div>
+                  
+                  <div class="tech-box">
+                    <h6><i class="fas fa-network-wired me-2"></i>Grid Automation</h6>
+                    <p class="mb-0">Self-healing grids with automated fault detection and restoration</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Smart Energy Management" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4 mt-5">Energy Management Applications</h3>
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card tech-card energy-tech h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-home display-1 text-success mb-3"></i>
+                      <h5>Smart Buildings</h5>
+                      <p>IoT-enabled HVAC, lighting, and appliance control for energy optimization</p>
+                      <span class="tech-badge iot-badge">IoT</span>
+                      <span class="tech-badge ai-badge">AI</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card tech-card energy-tech h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-industry display-1 text-primary mb-3"></i>
+                      <h5>Industrial Energy Management</h5>
+                      <p>Real-time monitoring and optimization of industrial energy consumption</p>
+                      <span class="tech-badge sensor-badge">Sensors</span>
+                      <span class="tech-badge bigdata-badge">Analytics</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card tech-card energy-tech h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-car-battery display-1 text-warning mb-3"></i>
+                      <h5>Energy Storage Systems</h5>
+                      <p>Smart battery management and grid-scale storage optimization</p>
+                      <span class="tech-badge ai-badge">AI Control</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="alert alert-info mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>Energy Efficiency Impact</h5>
+                <p class="mb-0">Smart energy technologies can reduce overall energy consumption by 15-30%, lower peak demand by 10-20%, and increase renewable energy integration by 25-40%.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Case Studies -->
+          <div class="tab-pane fade" id="v-pills-cases" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-chart-line me-2"></i>Case Studies: Smart Environmental Technologies</h2>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-city me-2"></i>Case Study 1: Singapore's Smart Nation
+                    </div>
+                    <div class="card-body">
+                      <h5>Integrated Environmental Management</h5>
+                      <div class="case-study">
+                        <p><strong>Technologies:</strong> Nationwide sensor network, AI analytics, integrated data platform</p>
+                      </div>
+                      <div class="case-study">
+                        <p><strong>Results:</strong> 30% reduction in water consumption, 25% energy savings, excellent air quality</p>
+                      </div>
+                      <div class="case-study">
+                        <p><strong>Key Features:</strong> Real-time environmental monitoring, predictive maintenance, citizen engagement apps</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-recycle me-2"></i>Case Study 2: San Francisco Zero Waste
+                    </div>
+                    <div class="card-body">
+                      <h5>Smart Waste Management System</h5>
+                      <div class="case-study">
+                        <p><strong>Technologies:</strong> Smart bins, route optimization, RFID tracking, public awareness apps</p>
+                      </div>
+                      <div class="case-study">
+                        <p><strong>Results:</strong> 80% diversion from landfills, 35% cost reduction in collection</p>
+                      </div>
+                      <div class="case-study">
+                        <p><strong>Key Features:</strong> Pay-as-you-throw pricing, comprehensive recycling, composting programs</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header bg-warning text-white">
+                      <i class="fas fa-wind me-2"></i>Case Study 3: Copenhagen Carbon Neutral
+                    </div>
+                    <div class="card-body">
+                      <h5>Smart Energy and Transportation</h5>
+                      <div class="case-study">
+                        <p><strong>Technologies:</strong> District heating, smart grids, EV infrastructure, bike-sharing IoT</p>
+                      </div>
+                      <div class="case-study">
+                        <p><strong>Results:</strong> 50% reduction in CO₂ since 1995, 45% of commuters cycling</p>
+                      </div>
+                      <div class="case-study">
+                        <p><strong>Key Features:</strong> Integrated mobility, renewable energy focus, citizen participation</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                      <i class="fas fa-tint me-2"></i>Case Study 4: Israel's Water Management
+                    </div>
+                    <div class="card-body">
+                      <h5>National Water Security</h5>
+                      <div class="case-study">
+                        <p><strong>Technologies:</strong> Smart irrigation, desalination, leak detection, water recycling</p>
+                      </div>
+                      <div class="case-study">
+                        <p><strong>Results:</strong> 85% water recycling rate, 90% efficiency in agricultural water use</p>
+                      </div>
+                      <div class="case-study">
+                        <p><strong>Key Features:</strong> National water grid, precision agriculture, innovative pricing</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4">Lessons Learned</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-check-circle me-2"></i>Success Factors
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>Strong government leadership and policy support</li>
+                        <li>Public-private partnerships for technology implementation</li>
+                        <li>Comprehensive data integration and interoperability</li>
+                        <li>Citizen engagement and behavioral change programs</li>
+                        <li>Long-term vision with phased implementation</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-warning text-white">
+                      <i class="fas fa-exclamation-triangle me-2"></i>Challenges
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>High initial investment costs</li>
+                        <li>Data privacy and security concerns</li>
+                        <li>Technical complexity and skill requirements</li>
+                        <li>Resistance to change from traditional systems</li>
+                        <li>Need for continuous updates and maintenance</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disaster Management -->
+          <div class="tab-pane fade" id="v-pills-disaster" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-house-damage me-2"></i>Smart Technologies for Disaster Management</h2>
+              
+              <div class="definition-box">
+                <p><strong>Objective:</strong> Use advanced technologies for early warning, rapid response, and resilient recovery from natural and man-made disasters.</p>
+              </div>
+              
+              <h3 class="mb-4">Disaster Management Cycle Technologies</h3>
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card tech-card disaster-tech h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-binoculars display-1 text-warning mb-3"></i>
+                      <h5>Early Warning Systems</h5>
+                      <p>Satellite monitoring, sensor networks, and predictive modeling</p>
+                      <div class="tech-box">
+                        <p><strong>Applications:</strong> Earthquake, tsunami, flood, cyclone alerts</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card tech-card disaster-tech h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-satellite-dish display-1 text-primary mb-3"></i>
+                      <h5>Real-time Monitoring</h5>
+                      <p>Drones, IoT sensors, and satellite imagery for situation assessment</p>
+                      <div class="tech-box">
+                        <p><strong>Applications:</strong> Damage assessment, victim location, resource tracking</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card tech-card disaster-tech h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-people-carry display-1 text-success mb-3"></i>
+                      <h5>Response Coordination</h5>
+                      <p>AI-powered resource allocation and communication systems</p>
+                      <div class="tech-box">
+                        <p><strong>Applications:</strong> Emergency response, evacuation planning, aid distribution</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4">Specific Disaster Technologies</h3>
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Disaster Type</th>
+                    <th>Smart Technologies</th>
+                    <th>Applications</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Floods</td>
+                    <td>River level sensors, rainfall radar, flood modeling AI</td>
+                    <td>Early warnings, inundation mapping, evacuation routes</td>
+                  </tr>
+                  <tr>
+                    <td>Earthquakes</td>
+                    <td>Seismic sensors, building monitoring, early warning systems</td>
+                    <td>Seconds-minutes advance warning, structural safety assessment</td>
+                  </tr>
+                  <tr>
+                    <td>Cyclones/Hurricanes</td>
+                    <td>Satellite tracking, storm surge modeling, AI prediction</td>
+                    <td>Track prediction, intensity forecasting, impact assessment</td>
+                  </tr>
+                  <tr>
+                    <td>Wildfires</td>
+                    <td>Thermal cameras, satellite monitoring, weather stations</td>
+                    <td>Early detection, spread prediction, resource deployment</td>
+                  </tr>
+                  <tr>
+                    <td>Pandemics</td>
+                    <td>Contact tracing apps, health monitoring, data analytics</td>
+                    <td>Spread tracking, resource allocation, policy decisions</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-info text-white">
+                      <i class="fas fa-mobile-alt me-2"></i>Digital Platforms for Disaster Management
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li><strong>Emergency Alert Systems:</strong> Mass notification via SMS, apps, and social media</li>
+                        <li><strong>Crowdsourcing Platforms:</strong> Citizen-reported data for situational awareness</li>
+                        <li><strong>Resource Management:</strong> Real-time tracking of emergency supplies and personnel</li>
+                        <li><strong>Damage Assessment:</strong> AI analysis of satellite and drone imagery</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-shield-alt me-2"></i>Resilience Building
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li><strong>Smart Infrastructure:</strong> Earthquake-resistant buildings with sensors</li>
+                        <li><strong>Early Warning Systems:</strong> Community-based alert networks</li>
+                        <li><strong>Training Simulations:</strong> VR and AR for emergency response training</li>
+                        <li><strong>Recovery Planning:</strong> Data-driven reconstruction and rehabilitation</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="alert alert-warning mt-4">
+                <h5><i class="fas fa-exclamation-triangle me-2"></i>Implementation Challenges</h5>
+                <p class="mb-0">Key challenges include ensuring technology reliability during disasters, addressing digital divides, maintaining systems with limited resources, and ensuring interoperability between different technologies and agencies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5><i class="fas fa-seedling me-2"></i>SustainAI Education</h5>
+          <p class="mb-0">Comprehensive learning resources for smart environmental technologies</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0">&copy; 2025 SustainAI. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Back to top button functionality
+    document.getElementById('backToTop').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Show/hide back to top button based on scroll position
+    window.addEventListener('scroll', function() {
+      const backToTopButton = document.getElementById('backToTop');
+      if (window.pageYOffset > 300) {
+        backToTopButton.style.display = 'flex';
+      } else {
+        backToTopButton.style.display = 'none';
+      }
+    });
+
+    // Initialize back to top button as hidden
+    document.getElementById('backToTop').style.display = 'none';
+  </script>
+</body>
+</html>

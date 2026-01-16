@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIT 3 - Climate Change and Sustainable Development</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #1E40AF;
+      --light-blue: #3B82F6;
+      --teal: #0D9488;
+      --green: #10B981;
+      --dark-green: #047857;
+      --orange: #F59E0B;
+      --red: #EF4444;
+      --white: #FFFFFF;
+      --light-bg: #F0F9FF;
+      --text-dark: #1E293B;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8fafc;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--teal) 100%);
+      color: white;
+      padding: 2rem 0;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .module-title {
+      font-weight: 700;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .card {
+      border-radius: 15px;
+      border: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      font-weight: 600;
+      border-radius: 15px 15px 0 0 !important;
+      padding: 1rem 1.5rem;
+    }
+
+    .topic-section {
+      background-color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .definition-box {
+      background-color: var(--light-bg);
+      border-left: 4px solid var(--light-blue);
+      padding: 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.5rem 0;
+    }
+
+    .example-box {
+      background-color: #f0fdf4;
+      border-left: 4px solid var(--green);
+      padding: 1rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .challenge-box {
+      background-color: #fef2f2;
+      border-left: 4px solid var(--red);
+      padding: 1rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .nav-pills .nav-link {
+      border-radius: 10px;
+      margin: 0.25rem;
+      font-weight: 500;
+    }
+
+    .nav-pills .nav-link.active {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+    }
+
+    .sector-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--teal);
+    }
+
+    .image-container {
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s ease;
+    }
+
+    .image-container:hover img {
+      transform: scale(1.05);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .comparison-table th {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .comparison-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .topic-nav {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin: 2rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--light-blue), var(--teal));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      padding-left: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--light-blue);
+      border: 4px solid white;
+      box-shadow: 0 0 0 2px var(--light-blue);
+    }
+
+    .timeline-year {
+      font-weight: 700;
+      color: var(--light-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-card {
+      border-top: 4px solid;
+      height: 100%;
+    }
+
+    .environmental {
+      border-color: var(--green);
+    }
+
+    .social {
+      border-color: var(--light-blue);
+    }
+
+    .economic {
+      border-color: var(--teal);
+    }
+
+    .success-story {
+      border-left: 4px solid var(--green);
+      padding-left: 1rem;
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .topic-nav {
+        position: static;
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header class="header-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="module-title display-4">Module III: Climate Change and Sustainable Development</h1>
+          <p class="lead">Understanding the science, impacts, and solutions for a sustainable future</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <i class="fas fa-globe-americas display-1"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container my-5">
+    <div class="row">
+      <!-- Navigation -->
+      <div class="col-lg-3">
+        <div class="card topic-nav">
+          <div class="card-header">
+            <i class="fas fa-list me-2"></i>Topic Navigation
+          </div>
+          <div class="card-body p-0">
+            <div class="nav flex-column nav-pills p-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+              <button class="nav-link active" id="v-pills-definition-tab" data-bs-toggle="pill" data-bs-target="#v-pills-definition" type="button" role="tab">Definition & Concepts</button>
+              <button class="nav-link" id="v-pills-history-tab" data-bs-toggle="pill" data-bs-target="#v-pills-history" type="button" role="tab">Historical Context</button>
+              <button class="nav-link" id="v-pills-terminology-tab" data-bs-toggle="pill" data-bs-target="#v-pills-terminology" type="button" role="tab">Key Terminology</button>
+              <button class="nav-link" id="v-pills-causes-tab" data-bs-toggle="pill" data-bs-target="#v-pills-causes" type="button" role="tab">Causes</button>
+              <button class="nav-link" id="v-pills-hazards-tab" data-bs-toggle="pill" data-bs-target="#v-pills-hazards" type="button" role="tab">Climate Hazards</button>
+              <button class="nav-link" id="v-pills-success-tab" data-bs-toggle="pill" data-bs-target="#v-pills-success" type="button" role="tab">Success Stories</button>
+              <button class="nav-link" id="v-pills-partnerships-tab" data-bs-toggle="pill" data-bs-target="#v-pills-partnerships" type="button" role="tab">Partnerships</button>
+              <button class="nav-link" id="v-pills-initiatives-tab" data-bs-toggle="pill" data-bs-target="#v-pills-initiatives" type="button" role="tab">Government Initiatives</button>
+              <button class="nav-link" id="v-pills-technology-tab" data-bs-toggle="pill" data-bs-target="#v-pills-technology" type="button" role="tab">Technology & Future</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="col-lg-9">
+        <div class="tab-content" id="v-pills-tabContent">
+          <!-- Definition & Concepts -->
+          <div class="tab-pane fade show active" id="v-pills-definition" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-book me-2"></i>Definition and Basic Concepts</h2>
+              
+              <div class="row mb-5">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-temperature-high me-2"></i>Climate Change
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Definition (IPCC):</strong> "Climate change refers to any change in climate over time, whether due to natural variability or as a result of human activity."</p>
+                      <p>It represents long-term shifts in temperature, precipitation, wind patterns, and other elements of Earth's climate system.</p>
+                      <div class="definition-box">
+                        <p><strong>Key Points:</strong></p>
+                        <ul>
+                          <li>Natural climate change occurs over thousands of years</li>
+                          <li>Anthropogenic (human-induced) climate change occurs rapidly</li>
+                          <li>Caused by industrialization, deforestation, and fossil fuel use</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-leaf me-2"></i>Sustainable Development
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Definition (Brundtland Commission, 1987):</strong> "Development that meets the needs of the present without compromising the ability of future generations to meet their own needs."</p>
+                      
+                      <h5 class="mt-4">Three Pillars of Sustainable Development</h5>
+                      <table class="comparison-table">
+                        <thead>
+                          <tr>
+                            <th>Pillar</th>
+                            <th>Description</th>
+                            <th>Example</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Environmental</td>
+                            <td>Protecting ecosystems and conserving resources</td>
+                            <td>Use of renewable energy, waste recycling</td>
+                          </tr>
+                          <tr>
+                            <td>Social</td>
+                            <td>Promoting equality, education, and health</td>
+                            <td>Affordable housing, fair wages</td>
+                          </tr>
+                          <tr>
+                            <td>Economic</td>
+                            <td>Building stable and inclusive economies</td>
+                            <td>Green jobs, sustainable industries</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="mb-4">Link Between Climate Change and Sustainable Development</h3>
+              <div class="row">
+                <div class="col-md-8">
+                  <p>Climate change impacts sustainable development goals (SDGs) such as poverty reduction, food security, and clean water.</p>
+                  <p>Sustainable development provides the solutions through renewable energy, efficient resource use, and sustainable policy reforms.</p>
+                  <div class="example-box">
+                    <p><strong>Example:</strong> Using solar energy reduces fossil fuel emissions (mitigation) and supports economic development (sustainability).</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1569163139394-de44cb2c8cb7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Climate and Sustainability" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historical Context -->
+          <div class="tab-pane fade" id="v-pills-history" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-history me-2"></i>Historical Context and Scientific Foundations</h2>
+              
+              <h3 class="mb-4">Historical Evolution of Climate Science</h3>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-year">1824 – Joseph Fourier</div>
+                  <p>Discovered the Greenhouse Effect: Earth's atmosphere traps heat.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">1856 – Eunice Foote</div>
+                  <p>First experimental evidence that CO₂ warms the atmosphere.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">1896 – Svante Arrhenius</div>
+                  <p>Quantified relationship between CO₂ and global temperature rise.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">1958 – Charles Keeling</div>
+                  <p>Recorded atmospheric CO₂ levels (Keeling Curve).</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">1979 – 1st World Climate Conference</div>
+                  <p>Recognized global climate as an urgent issue.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">1988 – IPCC Established</div>
+                  <p>UN body assessing climate change science.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">1997 – Kyoto Protocol</div>
+                  <p>First binding emission reduction agreement.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-year">2015 – Paris Agreement</div>
+                  <p>Global treaty to limit global warming to below 2°C.</p>
+                </div>
+              </div>
+
+              <h3 class="mb-4">Scientific Foundations of Climate Change</h3>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-temperature-high me-2"></i>Greenhouse Effect
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Definition:</strong> Natural process by which gases in Earth's atmosphere trap some of the Sun's heat, keeping the planet warm.</p>
+                      
+                      <h6 class="mt-3">Major Greenhouse Gases (GHGs):</h6>
+                      <ul>
+                        <li>Carbon Dioxide (CO₂)</li>
+                        <li>Methane (CH₄)</li>
+                        <li>Nitrous Oxide (N₂O)</li>
+                        <li>Chlorofluorocarbons (CFCs)</li>
+                        <li>Water Vapour (H₂O)</li>
+                      </ul>
+                      
+                      <div class="definition-box">
+                        <p><strong>Enhanced Greenhouse Effect:</strong> Caused by excess GHGs from industrial and transport activities → leads to global warming.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-chart-line me-2"></i>Global Warming & Carbon Cycle
+                    </div>
+                    <div class="card-body">
+                      <h5>Global Warming</h5>
+                      <p>Refers to the rise in Earth's average surface temperature due to increased greenhouse gas emissions.</p>
+                      <p><strong>Current rise:</strong> ~1.1°C since pre-industrial era (1850–1900).</p>
+                      
+                      <h5 class="mt-4">Carbon Cycle Disruption</h5>
+                      <p>Normally, plants and oceans absorb CO₂.</p>
+                      <p>Deforestation and fossil fuel use cause carbon imbalance, increasing atmospheric CO₂ concentration.</p>
+                      
+                      <div class="example-box">
+                        <p><strong>Impact:</strong> Current CO₂ levels exceed 420 ppm, the highest in 3 million years.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Terminology -->
+          <div class="tab-pane fade" id="v-pills-terminology" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-glossary me-2"></i>Overview of Key Terms and Terminology</h2>
+              
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Term</th>
+                    <th>Definition</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Climate Variability</td>
+                    <td>Short-term changes in weather patterns (years or decades)</td>
+                    <td>El Niño, La Niña</td>
+                  </tr>
+                  <tr>
+                    <td>Mitigation</td>
+                    <td>Efforts to reduce GHG emissions</td>
+                    <td>Solar energy, reforestation</td>
+                  </tr>
+                  <tr>
+                    <td>Adaptation</td>
+                    <td>Adjusting systems to withstand impacts</td>
+                    <td>Flood barriers, drought-resistant crops</td>
+                  </tr>
+                  <tr>
+                    <td>Climate Resilience</td>
+                    <td>Ability of communities to recover from climate events</td>
+                    <td>Early warning systems</td>
+                  </tr>
+                  <tr>
+                    <td>Carbon Neutrality</td>
+                    <td>Emitting and absorbing equal CO₂ quantities</td>
+                    <td>Bhutan achieved carbon negativity</td>
+                  </tr>
+                  <tr>
+                    <td>Carbon Footprint</td>
+                    <td>Total GHG emissions from an activity</td>
+                    <td>A car's annual CO₂ emission</td>
+                  </tr>
+                  <tr>
+                    <td>Global Warming Potential (GWP)</td>
+                    <td>A measure of how much heat a gas traps vs CO₂</td>
+                    <td>CH₄ has GWP ≈ 28–36 times CO₂</td>
+                  </tr>
+                  <tr>
+                    <td>Climate Justice</td>
+                    <td>Fair treatment of all people in climate policies</td>
+                    <td>Support for vulnerable nations</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-leaf me-2"></i>Key Climate Concepts
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li><strong>Tipping Points:</strong> Critical thresholds in the climate system</li>
+                        <li><strong>Climate Feedback:</strong> Processes that amplify or reduce climate change</li>
+                        <li><strong>Carbon Budget:</strong> Maximum CO₂ that can be emitted while staying below a temperature limit</li>
+                        <li><strong>Climate Sensitivity:</strong> How much the climate warms in response to increased CO₂</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-users me-2"></i>Social & Policy Terms
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li><strong>Climate Governance:</strong> Systems for managing climate response</li>
+                        <li><strong>Loss and Damage:</strong> Impacts that cannot be adapted to</li>
+                        <li><strong>Climate Finance:</strong> Funding for climate action</li>
+                        <li><strong>Just Transition:</strong> Fair shift to sustainable economy</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Causes -->
+          <div class="tab-pane fade" id="v-pills-causes" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-exclamation-triangle me-2"></i>Causes of Climate Change</h2>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-mountain me-2"></i>Natural Causes
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li><strong>Volcanic Eruptions:</strong> Emit CO₂ and aerosols affecting global temperature</li>
+                        <li><strong>Solar Activity:</strong> Variations in solar radiation influence climate cycles</li>
+                        <li><strong>Ocean Currents:</strong> Changes in circulation impact regional climates</li>
+                        <li><strong>Orbital Changes (Milankovitch Cycles):</strong> Affect Earth's distance from the sun over long timescales</li>
+                      </ul>
+                      
+                      <div class="example-box">
+                        <p><strong>Example:</strong> The Little Ice Age (1300-1850) was partly caused by reduced solar activity and increased volcanic eruptions.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-danger text-white">
+                      <i class="fas fa-industry me-2"></i>Anthropogenic (Human) Causes
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li><strong>Fossil Fuel Combustion:</strong> Burning coal, oil, and gas for electricity and transport</li>
+                        <li><strong>Deforestation:</strong> Reduces CO₂ absorption and disturbs ecosystems</li>
+                        <li><strong>Industrial Processes:</strong> Emit greenhouse gases and pollutants</li>
+                        <li><strong>Agriculture:</strong> Rice cultivation and livestock emit methane; fertilizers emit nitrous oxide</li>
+                        <li><strong>Waste Generation:</strong> Landfills produce methane; improper waste burning emits CO₂</li>
+                        <li><strong>Urbanization:</strong> Increases energy demand and heat island effects</li>
+                      </ul>
+                      
+                      <div class="challenge-box">
+                        <p><strong>Impact:</strong> Human activities have caused approximately 1.1°C of warming since pre-industrial times.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row mt-4">
+                <div class="col-md-12">
+                  <div class="card">
+                    <div class="card-header bg-warning text-white">
+                      <i class="fas fa-chart-pie me-2"></i>Global GHG Emissions by Sector
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <h6>Major Contributing Sectors:</h6>
+                          <ul>
+                            <li>Energy (electricity, heat, transport): 73%</li>
+                            <li>Agriculture, Forestry & Land Use: 18%</li>
+                            <li>Industrial Processes: 5%</li>
+                            <li>Waste: 3%</li>
+                          </ul>
+                        </div>
+                        <div class="col-md-6">
+                          <h6>Major GHG Contributors:</h6>
+                          <ul>
+                            <li>Carbon Dioxide (CO₂): 76%</li>
+                            <li>Methane (CH₄): 16%</li>
+                            <li>Nitrous Oxide (N₂O): 6%</li>
+                            <li>Fluorinated Gases: 2%</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Climate Hazards -->
+          <div class="tab-pane fade" id="v-pills-hazards" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-exclamation-circle me-2"></i>Climate Change-Induced Hazards</h2>
+              
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Hazard</th>
+                    <th>Consequences</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Atmospheric</td>
+                    <td>Heat waves, droughts, irregular rainfall</td>
+                    <td>Crop failure, health issues</td>
+                  </tr>
+                  <tr>
+                    <td>Hydrological</td>
+                    <td>Floods, cyclones, storms</td>
+                    <td>Property loss, displacement</td>
+                  </tr>
+                  <tr>
+                    <td>Cryospheric</td>
+                    <td>Melting glaciers, polar ice retreat</td>
+                    <td>Sea-level rise, ecosystem loss</td>
+                  </tr>
+                  <tr>
+                    <td>Biospheric</td>
+                    <td>Habitat loss, species extinction</td>
+                    <td>Decline in biodiversity</td>
+                  </tr>
+                  <tr>
+                    <td>Socioeconomic</td>
+                    <td>Food & water scarcity, migration</td>
+                    <td>Poverty, inequality, conflict</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <div class="row mt-4">
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-temperature-high display-1 text-danger mb-3"></i>
+                      <h5>Extreme Heat</h5>
+                      <p>More frequent and intense heatwaves affecting health, agriculture, and energy demand.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-tint display-1 text-primary mb-3"></i>
+                      <h5>Water Scarcity</h5>
+                      <p>Changing precipitation patterns and glacier melt affecting freshwater availability.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-home display-1 text-warning mb-3"></i>
+                      <h5>Sea Level Rise</h5>
+                      <p>Coastal flooding and erosion threatening communities and infrastructure.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="alert alert-warning mt-4">
+                <h5><i class="fas fa-info-circle me-2"></i>Vulnerable Regions</h5>
+                <p class="mb-0">Small island nations, coastal areas, arid regions, and developing countries with limited adaptive capacity are most vulnerable to climate change impacts.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Success Stories -->
+          <div class="tab-pane fade" id="v-pills-success" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-trophy me-2"></i>Stories of Success (Global Examples)</h2>
+              
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Country/Organization</th>
+                    <th>Initiative</th>
+                    <th>Impact</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Bhutan</td>
+                    <td>Maintains >70% forest cover, carbon-negative nation</td>
+                    <td>Absorbs more CO₂ than it emits</td>
+                  </tr>
+                  <tr>
+                    <td>Costa Rica</td>
+                    <td>Runs on >98% renewable energy</td>
+                    <td>Set target to be carbon neutral</td>
+                  </tr>
+                  <tr>
+                    <td>Germany (Energiewende)</td>
+                    <td>Transition from coal to renewable sources</td>
+                    <td>45% electricity from renewables</td>
+                  </tr>
+                  <tr>
+                    <td>Denmark</td>
+                    <td>Offshore wind farms for energy generation</td>
+                    <td>50% power from wind</td>
+                  </tr>
+                  <tr>
+                    <td>India – Cochin Airport</td>
+                    <td>World's first fully solar-powered airport</td>
+                    <td>Saves 300,000 tons of CO₂ annually</td>
+                  </tr>
+                  <tr>
+                    <td>Tesla (USA)</td>
+                    <td>Electric mobility revolution</td>
+                    <td>Reduced fossil fuel dependency</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-tree me-2"></i>Bhutan: Carbon Negative Nation
+                    </div>
+                    <div class="card-body">
+                      <p>Bhutan has maintained over 70% forest cover through constitutional mandate and sustainable development policies.</p>
+                      <div class="success-story">
+                        <p><strong>Achievement:</strong> Absorbs more than three times the carbon dioxide it produces.</p>
+                      </div>
+                      <div class="success-story">
+                        <p><strong>Strategy:</strong> Focus on Gross National Happiness over GDP, prioritizing environmental conservation.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-sun me-2"></i>Costa Rica: Renewable Energy Leader
+                    </div>
+                    <div class="card-body">
+                      <p>Costa Rica has generated over 98% of its electricity from renewable sources for several consecutive years.</p>
+                      <div class="success-story">
+                        <p><strong>Achievement:</strong> Runs primarily on hydropower, geothermal, wind, and solar energy.</p>
+                      </div>
+                      <div class="success-story">
+                        <p><strong>Goal:</strong> Aiming to become carbon neutral by 2050 through comprehensive decarbonization plan.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Partnerships -->
+          <div class="tab-pane fade" id="v-pills-partnerships" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-handshake me-2"></i>Building Partnerships for Climate Change and Sustainable Development</h2>
+              
+              <div class="definition-box">
+                <h5><i class="fas fa-info-circle me-2"></i>Importance of Partnerships</h5>
+                <p class="mb-0">Climate change is transnational; partnerships ensure resource sharing, technology transfer, and financial support.</p>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-globe me-2"></i>Global Partnerships
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li><strong>UNFCCC:</strong> United Nations Framework Convention on Climate Change</li>
+                        <li><strong>IPCC:</strong> Intergovernmental Panel on Climate Change</li>
+                        <li><strong>Paris Agreement:</strong> Global climate accord with national commitments</li>
+                        <li><strong>COP Summits:</strong> Annual Conference of Parties for climate negotiations</li>
+                      </ul>
+                      <div class="example-box">
+                        <p><strong>Impact:</strong> Promote collective emission targets and technology sharing.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-building me-2"></i>Public-Private Partnerships (PPP)
+                    </div>
+                    <div class="card-body">
+                      <p>Collaboration between governments and industries for renewable energy, EV, and waste management projects.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> India's Solar Parks (MNRE + Private developers)</p>
+                      </div>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Tesla's Gigafactories with government incentives</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                      <i class="fas fa-users me-2"></i>Community Partnerships
+                    </div>
+                    <div class="card-body">
+                      <p>Local self-help groups, NGOs, and students engage in awareness, afforestation, and waste segregation.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Community-led mangrove restoration in Sundarbans</p>
+                      </div>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Urban gardening initiatives in cities</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-warning text-white">
+                      <i class="fas fa-graduation-cap me-2"></i>Academic & Research Partnerships
+                    </div>
+                    <div class="card-body">
+                      <p>Universities develop green technologies, sustainable materials, and conduct environmental research.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> MIT Climate CoLab for collaborative solutions</p>
+                      </div>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Stanford's Sustainable Finance Initiative</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Government Initiatives -->
+          <div class="tab-pane fade" id="v-pills-initiatives" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-landmark me-2"></i>Government Initiatives to Combat Climate Change and Promote Sustainability (India)</h2>
+              
+              <h3 class="mb-4">National Missions (under NAPCC – 2008)</h3>
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Mission</th>
+                    <th>Objective</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>National Solar Mission</td>
+                    <td>Promote solar energy to reduce carbon footprint</td>
+                  </tr>
+                  <tr>
+                    <td>National Mission for Enhanced Energy Efficiency (NMEEE)</td>
+                    <td>Improve energy use and industrial efficiency</td>
+                  </tr>
+                  <tr>
+                    <td>National Mission on Sustainable Habitat</td>
+                    <td>Encourage urban waste management, public transport, and green buildings</td>
+                  </tr>
+                  <tr>
+                    <td>National Water Mission</td>
+                    <td>Conserve water, minimize wastage, and ensure equitable distribution</td>
+                  </tr>
+                  <tr>
+                    <td>National Mission for Sustaining the Himalayan Ecosystem</td>
+                    <td>Protect glaciers, biodiversity, and forest cover</td>
+                  </tr>
+                  <tr>
+                    <td>Green India Mission</td>
+                    <td>Expand forest area by 5 million hectares</td>
+                  </tr>
+                  <tr>
+                    <td>National Mission for Sustainable Agriculture (NMSA)</td>
+                    <td>Promote climate-resilient crops and irrigation practices</td>
+                  </tr>
+                  <tr>
+                    <td>National Mission on Strategic Knowledge for Climate Change</td>
+                    <td>Foster research and data sharing on climate impacts</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <h3 class="mb-4 mt-5">Additional Initiatives</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-car me-2"></i>FAME India
+                    </div>
+                    <div class="card-body">
+                      <p><strong>Faster Adoption and Manufacturing of Electric Vehicles</strong></p>
+                      <p>Promotes EV adoption through subsidies and charging infrastructure development.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-sun me-2"></i>International Solar Alliance (ISA)
+                    </div>
+                    <div class="card-body">
+                      <p>Founded by India and France to promote global solar deployment among 121 sunshine countries.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-warning text-white">
+                      <i class="fas fa-chart-line me-2"></i>Perform, Achieve and Trade (PAT)
+                    </div>
+                    <div class="card-body">
+                      <p>Energy efficiency trading mechanism for industries to reduce specific energy consumption.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                      <i class="fas fa-fire me-2"></i>Ujjwala Yojana
+                    </div>
+                    <div class="card-body">
+                      <p>Reduces indoor pollution via clean cooking fuel (LPG) distribution to millions of households.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="alert alert-success mt-4">
+                <h5><i class="fas fa-check-circle me-2"></i>Impact of Indian Initiatives</h5>
+                <p class="mb-0">India is on track to achieve its Paris Agreement commitments, with renewable energy capacity growing rapidly and forest cover increasing significantly.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technology & Future -->
+          <div class="tab-pane fade" id="v-pills-technology" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-robot me-2"></i>Role of Technology and Future Strategies</h2>
+              
+              <h3 class="mb-4">Technology Solutions</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-solar-panel me-2 text-warning"></i>Renewable Energy Technologies</h5>
+                      <p>Solar PV, Wind, Hydropower, Bioenergy - Clean alternatives to fossil fuels.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Floating solar farms on reservoirs to save land space</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-industry me-2 text-secondary"></i>Carbon Capture and Storage (CCS)</h5>
+                      <p>Captures and stores CO₂ from industrial sources to prevent atmospheric release.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Direct air capture technology removing CO₂ from ambient air</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-bolt me-2 text-primary"></i>Smart Grids</h5>
+                      <p>Intelligent electricity networks that manage renewable energy efficiently and balance supply-demand.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Real-time pricing to encourage off-peak energy use</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-home me-2 text-success"></i>Green Buildings</h5>
+                      <p>Energy-efficient designs using sustainable materials to reduce emissions and resource use.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> LEED-certified buildings with net-zero energy consumption</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4 mt-5">Future Strategies and Solutions</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-seedling me-2"></i>Sustainable Development Strategies
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>Promote low-carbon economies</li>
+                        <li>Enhance public transport and electric mobility</li>
+                        <li>Support reforestation and afforestation programs</li>
+                        <li>Develop climate-resilient agriculture</li>
+                        <li>Increase international cooperation in research and green finance</li>
+                        <li>Strengthen climate education and awareness</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-brain me-2"></i>Innovation Frontiers
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li><strong>Artificial Intelligence:</strong> Climate modeling and disaster prediction</li>
+                        <li><strong>Circular Economy:</strong> Zero-waste production systems</li>
+                        <li><strong>Green Hydrogen:</strong> Clean fuel for industry and transport</li>
+                        <li><strong>Bioengineering:</strong> Carbon-sequestering crops and materials</li>
+                        <li><strong>Smart Cities:</strong> Integrated urban sustainability solutions</li>
+                        <li><strong>Climate-Resilient Infrastructure:</strong> Future-proofing against extreme weather</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="alert alert-info mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>Conclusion</h5>
+                <p class="mb-0">Climate change and sustainable development are interconnected global priorities. The world must act collectively to reduce emissions, adapt to impacts, and ensure equity. Through policy reforms, innovation, and public participation, we can achieve a sustainable and climate-resilient future.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5><i class="fas fa-seedling me-2"></i>SustainAI Education</h5>
+          <p class="mb-0">Comprehensive learning resources for climate change and sustainable development</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0">&copy; 2025 SustainAI. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Back to top button functionality
+    document.getElementById('backToTop').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Show/hide back to top button based on scroll position
+    window.addEventListener('scroll', function() {
+      const backToTopButton = document.getElementById('backToTop');
+      if (window.pageYOffset > 300) {
+        backToTopButton.style.display = 'flex';
+      } else {
+        backToTopButton.style.display = 'none';
+      }
+    });
+
+    // Initialize back to top button as hidden
+    document.getElementById('backToTop').style.display = 'none';
+  </script>
+</body>
+</html>

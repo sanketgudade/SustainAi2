@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIT 1 - Smart and Sustainable Systems</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #1E40AF;
+      --light-blue: #3B82F6;
+      --teal: #0D9488;
+      --green: #10B981;
+      --dark-green: #047857;
+      --white: #FFFFFF;
+      --light-bg: #F0F9FF;
+      --text-dark: #1E293B;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8fafc;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .header-section {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--teal) 100%);
+      color: white;
+      padding: 2rem 0;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .module-title {
+      font-weight: 700;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .card {
+      border-radius: 15px;
+      border: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      font-weight: 600;
+      border-radius: 15px 15px 0 0 !important;
+      padding: 1rem 1.5rem;
+    }
+
+    .topic-section {
+      background-color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .pillar-card {
+      border-top: 4px solid;
+      height: 100%;
+    }
+
+    .environmental {
+      border-color: var(--green);
+    }
+
+    .social {
+      border-color: var(--light-blue);
+    }
+
+    .economic {
+      border-color: var(--teal);
+    }
+
+    .definition-box {
+      background-color: var(--light-bg);
+      border-left: 4px solid var(--light-blue);
+      padding: 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.5rem 0;
+    }
+
+    .example-box {
+      background-color: #f0fdf4;
+      border-left: 4px solid var(--green);
+      padding: 1rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .challenge-box {
+      background-color: #fef2f2;
+      border-left: 4px solid #ef4444;
+      padding: 1rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .nav-pills .nav-link {
+      border-radius: 10px;
+      margin: 0.25rem;
+      font-weight: 500;
+    }
+
+    .nav-pills .nav-link.active {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+    }
+
+    .sector-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--teal);
+    }
+
+    .sdg-card {
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .sdg-card:hover {
+      transform: scale(1.03);
+    }
+
+    .image-container {
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s ease;
+    }
+
+    .image-container:hover img {
+      transform: scale(1.05);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .comparison-table th {
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .comparison-table td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--light-blue), var(--teal));
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .topic-nav {
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+    }
+
+    @media (max-width: 768px) {
+      .topic-nav {
+        position: static;
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header class="header-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="module-title display-4">Module I: Introduction to Smart and Sustainable Systems</h1>
+          <p class="lead">Exploring the intersection of technology, environment, and society for a sustainable future</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <i class="fas fa-seedling display-1"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container my-5">
+    <div class="row">
+      <!-- Navigation -->
+      <div class="col-lg-3">
+        <div class="card topic-nav">
+          <div class="card-header">
+            <i class="fas fa-list me-2"></i>Topic Navigation
+          </div>
+          <div class="card-body p-0">
+            <div class="nav flex-column nav-pills p-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+              <button class="nav-link active" id="v-pills-definition-tab" data-bs-toggle="pill" data-bs-target="#v-pills-definition" type="button" role="tab">Definition & Scope</button>
+              <button class="nav-link" id="v-pills-applications-tab" data-bs-toggle="pill" data-bs-target="#v-pills-applications" type="button" role="tab">Applications</button>
+              <button class="nav-link" id="v-pills-challenges-tab" data-bs-toggle="pill" data-bs-target="#v-pills-challenges" type="button" role="tab">Challenges</button>
+              <button class="nav-link" id="v-pills-motivation-tab" data-bs-toggle="pill" data-bs-target="#v-pills-motivation" type="button" role="tab">Motivation</button>
+              <button class="nav-link" id="v-pills-requirements-tab" data-bs-toggle="pill" data-bs-target="#v-pills-requirements" type="button" role="tab">Requirements</button>
+              <button class="nav-link" id="v-pills-ethics-tab" data-bs-toggle="pill" data-bs-target="#v-pills-ethics" type="button" role="tab">Ethics & Culture</button>
+              <button class="nav-link" id="v-pills-pillars-tab" data-bs-toggle="pill" data-bs-target="#v-pills-pillars" type="button" role="tab">Three Pillars</button>
+              <button class="nav-link" id="v-pills-sdgs-tab" data-bs-toggle="pill" data-bs-target="#v-pills-sdgs" type="button" role="tab">SDGs</button>
+              <button class="nav-link" id="v-pills-smart-tab" data-bs-toggle="pill" data-bs-target="#v-pills-smart" type="button" role="tab">Smart Systems</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="col-lg-9">
+        <div class="tab-content" id="v-pills-tabContent">
+          <!-- Definition & Scope -->
+          <div class="tab-pane fade show active" id="v-pills-definition" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-book me-2"></i>Definition, Scope, and Applications</h2>
+              
+              <div class="row mb-5">
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-leaf me-2"></i>Sustainable System
+                    </div>
+                    <div class="card-body">
+                      <p>A system designed to meet the needs of the present generation without compromising the ability of future generations to meet their needs.</p>
+                      <div class="definition-box">
+                        <p><strong>Key Characteristics:</strong></p>
+                        <ul>
+                          <li>Resource efficiency</li>
+                          <li>Social responsibility</li>
+                          <li>Environmental balance</li>
+                        </ul>
+                      </div>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Renewable energy power plants, water recycling systems</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-brain me-2"></i>Smart System
+                    </div>
+                    <div class="card-body">
+                      <p>A system that uses advanced technologies such as IoT, AI, Big Data, Cloud Computing, Automation, and Sensors to operate efficiently, adapt to changes, and optimize resources.</p>
+                      <div class="definition-box">
+                        <p><strong>Key Characteristics:</strong></p>
+                        <ul>
+                          <li>Real-time decision-making</li>
+                          <li>Data-driven efficiency</li>
+                          <li>Intelligent control</li>
+                        </ul>
+                      </div>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Smart grids, self-driving cars, smart healthcare monitoring</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="mb-4">Scope of Smart and Sustainable Systems</h3>
+              <p>The scope refers to the areas of application and possibilities of implementation of smart and sustainable systems in society, industry, and environment.</p>
+              
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <div class="sector-icon">
+                        <i class="fas fa-bolt"></i>
+                      </div>
+                      <h5>Energy Sector</h5>
+                      <p>Smart grids, renewable integration, energy storage systems</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <div class="sector-icon">
+                        <i class="fas fa-tint"></i>
+                      </div>
+                      <h5>Water Management</h5>
+                      <p>Smart irrigation, leakage detection, wastewater recycling</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <div class="sector-icon">
+                        <i class="fas fa-bus"></i>
+                      </div>
+                      <h5>Transportation</h5>
+                      <p>Electric vehicles, intelligent transport systems, autonomous vehicles</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <div class="sector-icon">
+                        <i class="fas fa-city"></i>
+                      </div>
+                      <h5>Smart Cities</h5>
+                      <p>Urban mobility, waste management, air quality monitoring</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <div class="sector-icon">
+                        <i class="fas fa-industry"></i>
+                      </div>
+                      <h5>Industrial Sector</h5>
+                      <p>Green manufacturing, automation, circular economy</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card text-center h-100">
+                    <div class="card-body">
+                      <div class="sector-icon">
+                        <i class="fas fa-heartbeat"></i>
+                      </div>
+                      <h5>Healthcare</h5>
+                      <p>Smart hospitals, telemedicine, wearable devices</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Applications -->
+          <div class="tab-pane fade" id="v-pills-applications" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-cogs me-2"></i>Applications of Smart and Sustainable Systems</h2>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-home me-2"></i>Smart Homes
+                    </div>
+                    <div class="card-body">
+                      <p>IoT-enabled devices and automation technologies to improve comfort, energy efficiency, and safety.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Google Nest smart thermostat and Amazon Alexa for controlling home devices</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-tractor me-2"></i>Smart Agriculture
+                    </div>
+                    <div class="card-body">
+                      <p>Digital technologies such as IoT, drones, AI, and data analytics to improve farming efficiency.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Israel's drip irrigation systems and IoT-based precision farming</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-heartbeat me-2"></i>Smart Healthcare
+                    </div>
+                    <div class="card-body">
+                      <p>Telemedicine, wearable devices, and AI-powered systems for accessible and efficient medical services.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Telemedicine and remote monitoring during COVID-19 pandemic</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-city me-2"></i>Smart Cities
+                    </div>
+                    <div class="card-body">
+                      <p>Integration of digital technologies into urban infrastructure to improve living standards and resource use.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Singapore and Barcelona as leading smart cities</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="image-container">
+                <img src="https://www.iynf.org/wp-content/uploads/2018/08/sus.png" alt="Smart City" class="img-fluid">
+                <div class="p-3 bg-light">
+                  <p class="mb-0 text-center"><small>Smart cities integrate technology to improve quality of life and sustainability</small></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Challenges -->
+          <div class="tab-pane fade" id="v-pills-challenges" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-exclamation-triangle me-2"></i>Challenges of Smart and Sustainable Systems</h2>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-money-bill-wave me-2"></i>High Initial Investment
+                    </div>
+                    <div class="card-body">
+                      <p>Smart grids, renewable energy systems, and IoT devices require heavy upfront funding.</p>
+                      <div class="challenge-box">
+                        <p><strong>Impact:</strong> Discourages governments and individuals, especially in developing countries</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-shield-alt me-2"></i>Data Privacy and Cybersecurity
+                    </div>
+                    <div class="card-body">
+                      <p>Smart systems rely on data collection and cloud storage, making information vulnerable to attacks.</p>
+                      <div class="challenge-box">
+                        <p><strong>Impact:</strong> Risk of cyber-attacks, hacking, or misuse of data</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-cogs me-2"></i>Integration with Legacy Infrastructure
+                    </div>
+                    <div class="card-body">
+                      <p>Most cities and industries still use traditional systems that are complex and costly to upgrade.</p>
+                      <div class="challenge-box">
+                        <p><strong>Impact:</strong> Major restructuring required for implementation</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-users me-2"></i>Awareness and Social Acceptance
+                    </div>
+                    <div class="card-body">
+                      <p>Many people don't understand the benefits of smart systems, leading to cultural resistance.</p>
+                      <div class="challenge-box">
+                        <p><strong>Impact:</strong> Hesitation to adopt new technologies and practices</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Challenge</th>
+                    <th>Description</th>
+                    <th>Potential Solution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Energy Consumption</td>
+                    <td>Smart devices themselves consume significant power</td>
+                    <td>Energy-efficient designs and renewable power sources</td>
+                  </tr>
+                  <tr>
+                    <td>Policy and Regulation</td>
+                    <td>Lack of clear policies and global standards</td>
+                    <td>Development of comprehensive regulatory frameworks</td>
+                  </tr>
+                  <tr>
+                    <td>E-Waste</td>
+                    <td>Shorter device lifespans generate electronic waste</td>
+                    <td>Improved recycling and circular economy approaches</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Motivation -->
+          <div class="tab-pane fade" id="v-pills-motivation" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-bullseye me-2"></i>Motivation for Sustainable Systems</h2>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-globe-americas display-1 text-success mb-3"></i>
+                      <h4>Environmental Protection</h4>
+                      <p>Addressing climate change, global warming, deforestation, and biodiversity loss</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-battery-half display-1 text-primary mb-3"></i>
+                      <h4>Resource Conservation</h4>
+                      <p>Using renewable sources and efficient technologies to prevent overexploitation</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-hand-holding-usd display-1 text-warning mb-3"></i>
+                      <h4>Energy Efficiency & Cost Savings</h4>
+                      <p>Reducing power consumption and lowering operational costs in the long run</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-hands-helping display-1 text-info mb-3"></i>
+                      <h4>Social Responsibility</h4>
+                      <p>Improving health and living conditions by reducing pollution</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="definition-box">
+                <h5><i class="fas fa-quote-left me-2"></i>Gandhian Principle</h5>
+                <p class="mb-0">"There is enough for everyone's need, not for everyone's greed" - This ethical principle emphasizes fair resource distribution and responsible consumption.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Requirements -->
+          <div class="tab-pane fade" id="v-pills-requirements" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-clipboard-list me-2"></i>Requirements of Sustainable Systems</h2>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                      <i class="fas fa-leaf me-2"></i>Environmental Requirements
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>Efficient use of natural resources</li>
+                        <li>Reduction of greenhouse gas emissions</li>
+                        <li>Adoption of renewable energy sources</li>
+                        <li>Proper waste management and recycling</li>
+                        <li>Conservation of biodiversity</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                      <i class="fas fa-users me-2"></i>Social Requirements
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>Equity: fair distribution of resources</li>
+                        <li>Improved quality of life</li>
+                        <li>Education and awareness programs</li>
+                        <li>Public participation in decision-making</li>
+                        <li>Respect for cultural values</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header bg-warning text-white">
+                      <i class="fas fa-chart-line me-2"></i>Economic Requirements
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>Cost-effectiveness in the long run</li>
+                        <li>Support for green jobs and industries</li>
+                        <li>Affordable access to sustainable technologies</li>
+                        <li>Financial policies and incentives</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                      <i class="fas fa-robot me-2"></i>Technological Requirements
+                    </div>
+                    <div class="card-body">
+                      <ul>
+                        <li>Use of advanced technologies (IoT, AI)</li>
+                        <li>Interoperability between old and new systems</li>
+                        <li>Cybersecurity for protecting user data</li>
+                        <li>Research & Development for innovation</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ethics & Culture -->
+          <div class="tab-pane fade" id="v-pills-ethics" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-balance-scale me-2"></i>Sustainability Ethics, Culture and History</h2>
+              
+              <div class="row mb-5">
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-scale-balanced me-2"></i>Sustainability Ethics
+                    </div>
+                    <div class="card-body">
+                      <p>Moral duty to protect nature and ensure justice for all living beings, including future generations.</p>
+                      <div class="definition-box">
+                        <p><strong>Key Principles:</strong></p>
+                        <ul>
+                          <li>Focus on equity</li>
+                          <li>Promote responsibility</li>
+                          <li>Encourage accountability</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-monument me-2"></i>Cultural Aspects
+                    </div>
+                    <div class="card-body">
+                      <p>Traditional cultures practiced eco-friendly lifestyles, embedding sustainability into daily activities.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Bishnoi community in Rajasthan protecting wildlife and trees for centuries</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-header">
+                      <i class="fas fa-history me-2"></i>Historical Perspective
+                    </div>
+                    <div class="card-body">
+                      <p>Ancient civilizations survived by following sustainable practices; overexploitation led to decline.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Chipko Movement (1970s) in Uttarakhand to prevent deforestation</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <h3 class="mb-4">Principles of Sustainability</h3>
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-recycle me-2 text-success"></i>Resource Efficiency</h5>
+                      <p class="mb-0">Use less, waste less (e.g., energy-efficient appliances)</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-wind me-2 text-primary"></i>Pollution Prevention</h5>
+                      <p class="mb-0">Reduce emissions and control waste (e.g., renewable energy replacing coal)</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-child me-2 text-info"></i>Intergenerational Responsibility</h5>
+                      <p class="mb-0">Preserve resources for future generations (e.g., afforestation projects)</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card">
+                    <div class="card-body">
+                      <h5><i class="fas fa-balance-scale me-2 text-warning"></i>Equity and Social Justice</h5>
+                      <p class="mb-0">Fair access to resources for all (e.g., rural electrification projects)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Three Pillars -->
+          <div class="tab-pane fade" id="v-pills-pillars" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-gem me-2"></i>The Three Pillars of Sustainability</h2>
+              <p class="lead mb-5">Sustainability rests on three interconnected pillars: environmental, social, and economic. These pillars ensure that growth and development are balanced and long-lasting.</p>
+              
+              <div class="row">
+                <div class="col-md-4 mb-4">
+                  <div class="card pillar-card environmental h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-leaf display-1 text-success mb-3"></i>
+                      <h4>Environmental Pillar</h4>
+                      <p>Focuses on conserving natural resources and protecting ecosystems.</p>
+                      <div class="mt-3">
+                        <h6>Key Aspects:</h6>
+                        <ul class="list-unstyled">
+                          <li><i class="fas fa-check text-success me-2"></i>Renewable energy use</li>
+                          <li><i class="fas fa-check text-success me-2"></i>Biodiversity conservation</li>
+                          <li><i class="fas fa-check text-success me-2"></i>Pollution reduction</li>
+                          <li><i class="fas fa-check text-success me-2"></i>Waste recycling</li>
+                        </ul>
+                      </div>
+                      <div class="example-box mt-3">
+                        <p><strong>Example:</strong> Adoption of solar and wind energy reduces reliance on fossil fuels</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card pillar-card social h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-users display-1 text-primary mb-3"></i>
+                      <h4>Social Pillar</h4>
+                      <p>Emphasizes equity, inclusion, and community well-being.</p>
+                      <div class="mt-3">
+                        <h6>Key Aspects:</h6>
+                        <ul class="list-unstyled">
+                          <li><i class="fas fa-check text-primary me-2"></i>Access to education</li>
+                          <li><i class="fas fa-check text-primary me-2"></i>Healthcare access</li>
+                          <li><i class="fas fa-check text-primary me-2"></i>Gender equality</li>
+                          <li><i class="fas fa-check text-primary me-2"></i>Cultural preservation</li>
+                        </ul>
+                      </div>
+                      <div class="example-box mt-3">
+                        <p><strong>Example:</strong> Swachh Bharat Abhiyan improves sanitation and health</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                  <div class="card pillar-card economic h-100">
+                    <div class="card-body text-center">
+                      <i class="fas fa-chart-line display-1 text-teal mb-3"></i>
+                      <h4>Economic Pillar</h4>
+                      <p>Ensures prosperity and growth without harming other pillars.</p>
+                      <div class="mt-3">
+                        <h6>Key Aspects:</h6>
+                        <ul class="list-unstyled">
+                          <li><i class="fas fa-check text-teal me-2"></i>Cost efficiency</li>
+                          <li><i class="fas fa-check text-teal me-2"></i>Innovation</li>
+                          <li><i class="fas fa-check text-teal me-2"></i>Responsible consumption</li>
+                          <li><i class="fas fa-check text-teal me-2"></i>Job creation</li>
+                        </ul>
+                      </div>
+                      <div class="example-box mt-3">
+                        <p><strong>Example:</strong> Electric vehicle industry creates employment while reducing emissions</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="alert alert-info mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>Conclusion</h5>
+                <p class="mb-0">A truly sustainable system balances all three pillars. Focusing on one while ignoring others leads to imbalance (e.g., economic growth without environmental care causes climate crises).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SDGs -->
+<div class="tab-pane fade" id="v-pills-sdgs" role="tabpanel">
+  <div class="topic-section">
+    <h2 class="mb-4"><i class="fas fa-globe me-2"></i>Sustainable Development Goals (SDGs)</h2>
+    <p class="lead">The United Nations adopted 17 Sustainable Development Goals in 2015 under the 2030 Agenda, providing a global framework for sustainability.</p>
+    
+    <div class="row mb-5">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header bg-success text-white">
+            <i class="fas fa-leaf me-2"></i>Key Features of SDGs
+          </div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Universal:</strong> Apply to all countries (developed & developing)</li>
+              <li><strong>Integrated:</strong> Address environment, society, and economy together</li>
+              <li><strong>Inclusive:</strong> Aim to "leave no one behind"</li>
+              <li><strong>Time-bound:</strong> Target year 2030 for achievement</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header bg-warning text-white">
+            <i class="fas fa-exclamation-triangle me-2"></i>Implementation Challenges
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>Financial constraints in developing nations</li>
+              <li>Policy and governance gaps</li>
+              <li>Technological limitations</li>
+              <li>Social and cultural barriers</li>
+              <li>Data availability and monitoring issues</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All 17 SDGs in Sequence -->
+    <h3 class="mb-4">All 17 Sustainable Development Goals</h3>
+    <div class="sdg-sequence mb-5">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-primary">
+            <div class="card-header bg-primary text-white">
+              <strong>SDG 1</strong>: No Poverty
+            </div>
+            <div class="card-body">
+              <p class="card-text">End poverty in all its forms everywhere by ensuring social protection systems, equal rights to economic resources, and access to basic services.</p>
+              <small class="text-muted"><strong>Example:</strong> Brazil's Bolsa Família program providing conditional cash transfers to poor families</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white">
+              <strong>SDG 2</strong>: Zero Hunger
+            </div>
+            <div class="card-body">
+              <p class="card-text">End hunger, achieve food security and improved nutrition, and promote sustainable agriculture through modern techniques and equitable distribution.</p>
+              <small class="text-muted"><strong>Example:</strong> India's National Food Security Act providing subsidized food grains to 75% of population</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-info">
+            <div class="card-header bg-info text-white">
+              <strong>SDG 3</strong>: Good Health
+            </div>
+            <div class="card-body">
+              <p class="card-text">Ensure healthy lives and promote well-being for all at all ages through universal health coverage, disease prevention, and healthcare access.</p>
+              <small class="text-muted"><strong>Example:</strong> Rwanda's community-based health insurance covering 90% of population</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-warning">
+            <div class="card-header bg-warning text-white">
+              <strong>SDG 4</strong>: Quality Education
+            </div>
+            <div class="card-body">
+              <p class="card-text">Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all through improved infrastructure and teacher training.</p>
+              <small class="text-muted"><strong>Example:</strong> Finland's education system focusing on equity and teacher professionalism</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-danger">
+            <div class="card-header bg-danger text-white">
+              <strong>SDG 5</strong>: Gender Equality
+            </div>
+            <div class="card-body">
+              <p class="card-text">Achieve gender equality and empower all women and girls by ending discrimination, violence, and ensuring equal participation in leadership.</p>
+              <small class="text-muted"><strong>Example:</strong> Iceland's equal pay certification requirement for companies</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-primary">
+            <div class="card-header bg-primary text-white">
+              <strong>SDG 6</strong>: Clean Water
+            </div>
+            <div class="card-body">
+              <p class="card-text">Ensure availability and sustainable management of water and sanitation for all through improved infrastructure and water conservation.</p>
+              <small class="text-muted"><strong>Example:</strong> Singapore's NEWater program recycling wastewater for potable use</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white">
+              <strong>SDG 7</strong>: Affordable Energy
+            </div>
+            <div class="card-body">
+              <p class="card-text">Ensure access to affordable, reliable, sustainable and modern energy for all through renewable energy expansion and energy efficiency.</p>
+              <small class="text-muted"><strong>Example:</strong> Bangladesh's solar home systems providing electricity to 20 million people</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-info">
+            <div class="card-header bg-info text-white">
+              <strong>SDG 8</strong>: Decent Work
+            </div>
+            <div class="card-body">
+              <p class="card-text">Promote sustained, inclusive and sustainable economic growth, full employment and decent work for all through fair wages and safe working conditions.</p>
+              <small class="text-muted"><strong>Example:</strong> Germany's vocational training system reducing youth unemployment</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-warning">
+            <div class="card-header bg-warning text-white">
+              <strong>SDG 9</strong>: Industry & Innovation
+            </div>
+            <div class="card-body">
+              <p class="card-text">Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation through research and technology transfer.</p>
+              <small class="text-muted"><strong>Example:</strong> South Korea's investment in R&D leading to technological innovation</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-danger">
+            <div class="card-header bg-danger text-white">
+              <strong>SDG 10</strong>: Reduced Inequality
+            </div>
+            <div class="card-body">
+              <p class="card-text">Reduce inequality within and among countries through progressive policies, financial regulation, and safe migration practices.</p>
+              <small class="text-muted"><strong>Example:</strong> Uruguay's tax reforms reducing income inequality</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-primary">
+            <div class="card-header bg-primary text-white">
+              <strong>SDG 11</strong>: Sustainable Cities
+            </div>
+            <div class="card-body">
+              <p class="card-text">Make cities and human settlements inclusive, safe, resilient and sustainable through better urban planning and green spaces.</p>
+              <small class="text-muted"><strong>Example:</strong> Copenhagen's cycling infrastructure and carbon-neutral plan</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white">
+              <strong>SDG 12</strong>: Responsible Consumption
+            </div>
+            <div class="card-body">
+              <p class="card-text">Ensure sustainable consumption and production patterns through waste reduction, circular economy, and sustainable business practices.</p>
+              <small class="text-muted"><strong>Example:</strong> Sweden's recycling revolution with less than 1% waste to landfills</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-info">
+            <div class="card-header bg-info text-white">
+              <strong>SDG 13</strong>: Climate Action
+            </div>
+            <div class="card-body">
+              <p class="card-text">Take urgent action to combat climate change and its impacts through emission reductions, climate resilience, and education.</p>
+              <small class="text-muted"><strong>Example:</strong> Costa Rica's decarbonization plan aiming for net-zero by 2050</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-warning">
+            <div class="card-header bg-warning text-white">
+              <strong>SDG 14</strong>: Life Below Water
+            </div>
+            <div class="card-body">
+              <p class="card-text">Conserve and sustainably use oceans, seas and marine resources by reducing pollution and protecting marine ecosystems.</p>
+              <small class="text-muted"><strong>Example:</strong> Palau's marine sanctuary protecting 80% of its ocean territory</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-danger">
+            <div class="card-header bg-danger text-white">
+              <strong>SDG 15</strong>: Life on Land
+            </div>
+            <div class="card-body">
+              <p class="card-text">Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification.</p>
+              <small class="text-muted"><strong>Example:</strong> China's Great Green Wall project combating desertification</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-primary">
+            <div class="card-header bg-primary text-white">
+              <strong>SDG 16</strong>: Peace & Justice
+            </div>
+            <div class="card-body">
+              <p class="card-text">Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective institutions.</p>
+              <small class="text-muted"><strong>Example:</strong> Ghana's peacekeeping contributions and democratic stability</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white">
+              <strong>SDG 17</strong>: Partnerships
+            </div>
+            <div class="card-body">
+              <p class="card-text">Strengthen the means of implementation and revitalize global partnership for sustainable development through cooperation and technology transfer.</p>
+              <small class="text-muted"><strong>Example:</strong> Global Vaccine Alliance (GAVI) improving vaccine access worldwide</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categorized SDGs -->
+    <h3 class="mb-4">SDGs Categorized by Focus Area</h3>
+    <div class="row">
+      <!-- Social Development Goals -->
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-danger">
+          <div class="card-header bg-danger text-white">
+            <i class="fas fa-users me-2"></i>Social Development Goals
+          </div>
+          <div class="card-body">
+            <div class="sdg-badge bg-danger">SDG 1</div>
+            <div class="sdg-badge bg-danger">SDG 2</div>
+            <div class="sdg-badge bg-danger">SDG 3</div>
+            <div class="sdg-badge bg-danger">SDG 4</div>
+            <div class="sdg-badge bg-danger">SDG 5</div>
+            
+            <h6 class="mt-3">Focus Areas:</h6>
+            <ul class="small">
+              <li>Poverty eradication</li>
+              <li>Food security and nutrition</li>
+              <li>Healthcare access and quality</li>
+              <li>Education and lifelong learning</li>
+              <li>Gender equality and empowerment</li>
+            </ul>
+            
+            <h6>Key Examples:</h6>
+            <ul class="small">
+              <li>Brazil's conditional cash transfer programs</li>
+              <li>Finland's equitable education system</li>
+              <li>Rwanda's universal health coverage</li>
+              <li>Iceland's gender equality policies</li>
+              <li>India's food security initiatives</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Economic Development Goals -->
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-warning">
+          <div class="card-header bg-warning text-white">
+            <i class="fas fa-chart-line me-2"></i>Economic Development Goals
+          </div>
+          <div class="card-body">
+            <div class="sdg-badge bg-warning">SDG 8</div>
+            <div class="sdg-badge bg-warning">SDG 9</div>
+            <div class="sdg-badge bg-warning">SDG 10</div>
+            <div class="sdg-badge bg-warning">SDG 12</div>
+            <div class="sdg-badge bg-warning">SDG 17</div>
+            
+            <h6 class="mt-3">Focus Areas:</h6>
+            <ul class="small">
+              <li>Inclusive economic growth</li>
+              <li>Industrial innovation</li>
+              <li>Reduced inequalities</li>
+              <li>Sustainable consumption</li>
+              <li>Global partnerships</li>
+            </ul>
+            
+            <h6>Key Examples:</h6>
+            <ul class="small">
+              <li>Germany's vocational training system</li>
+              <li>South Korea's technology innovation</li>
+              <li>Uruguay's progressive tax reforms</li>
+              <li>Sweden's circular economy model</li>
+              <li>International development partnerships</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Environmental Sustainability Goals -->
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 border-success">
+          <div class="card-header bg-success text-white">
+            <i class="fas fa-leaf me-2"></i>Environmental Sustainability Goals
+          </div>
+          <div class="card-body">
+            <div class="sdg-badge bg-success">SDG 6</div>
+            <div class="sdg-badge bg-success">SDG 7</div>
+            <div class="sdg-badge bg-success">SDG 11</div>
+            <div class="sdg-badge bg-success">SDG 13</div>
+            <div class="sdg-badge bg-success">SDG 14</div>
+            <div class="sdg-badge bg-success">SDG 15</div>
+            
+            <h6 class="mt-3">Focus Areas:</h6>
+            <ul class="small">
+              <li>Clean water and sanitation</li>
+              <li>Affordable clean energy</li>
+              <li>Sustainable cities</li>
+              <li>Climate action</li>
+              <li>Marine conservation</li>
+              <li>Terrestrial ecosystems</li>
+            </ul>
+            
+            <h6>Key Examples:</h6>
+            <ul class="small">
+              <li>Singapore's water recycling</li>
+              <li>Bangladesh's solar energy expansion</li>
+              <li>Copenhagen's sustainable urban planning</li>
+              <li>Costa Rica's decarbonization</li>
+              <li>Palau's marine protection</li>
+              <li>China's anti-desertification projects</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Implementation Framework -->
+    <div class="card mt-4">
+      <div class="card-header bg-info text-white">
+        <i class="fas fa-cogs me-2"></i>SDG Implementation Framework
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <h6>National Level Actions:</h6>
+            <ul>
+              <li>Integration into national development plans</li>
+              <li>Policy coherence across sectors</li>
+              <li>Domestic resource mobilization</li>
+              <li>Data collection and monitoring systems</li>
+              <li>Stakeholder engagement and partnerships</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h6>Global Cooperation:</h6>
+            <ul>
+              <li>Official Development Assistance (ODA)</li>
+              <li>Technology transfer and capacity building</li>
+              <li>Trade and market access for developing countries</li>
+              <li>Knowledge sharing and best practices</li>
+              <li>Multilateral environmental agreements</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .sdg-badge {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 50px;
+        color: white;
+        font-weight: bold;
+        margin: 5px;
+        font-size: 14px;
+      }
+      .sdg-sequence .card {
+        transition: transform 0.2s ease;
+      }
+      .sdg-sequence .card:hover {
+        transform: translateY(-5px);
+      }
+    </style>
+  </div>
+</div>
+          <!-- Smart Systems -->
+          <div class="tab-pane fade" id="v-pills-smart" role="tabpanel">
+            <div class="topic-section">
+              <h2 class="mb-4"><i class="fas fa-robot me-2"></i>Smart Systems and Their Role in Sustainability</h2>
+              
+              <div class="definition-box mb-5">
+                <p><strong>Definition:</strong> Smart systems are advanced technological frameworks that use sensors, IoT, AI, automation, and data analytics to monitor, manage, and optimize resources and processes.</p>
+                <p class="mb-0">The main idea is to integrate technology with daily life, industries, and infrastructure to reduce waste, conserve resources, and achieve sustainable outcomes.</p>
+              </div>
+              
+              <h3 class="mb-4">Role of Smart Systems in Implementing Sustainable Systems</h3>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-tachometer-alt me-2 text-primary"></i>Efficient Resource Management</h5>
+                      <p>Smart systems monitor energy, water, and material usage in real time, helping reduce wastage.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Smart meters in homes and industries track electricity usage</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-chart-line me-2 text-success"></i>Environmental Monitoring</h5>
+                      <p>Sensors and AI analyze environmental data to prevent pollution and manage natural resources.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Air quality monitoring systems trigger alerts and control emissions</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-city me-2 text-info"></i>Sustainable Urban Development</h5>
+                      <p>Smart systems make cities more sustainable by optimizing traffic, energy, and waste management.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Smart traffic lights reduce congestion and fuel consumption</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5><i class="fas fa-solar-panel me-2 text-warning"></i>Renewable Energy Integration</h5>
+                      <p>Smart grids balance energy supply from renewable sources and reduce fossil fuel dependency.</p>
+                      <div class="example-box">
+                        <p><strong>Example:</strong> Solar power plants connected with smart grids manage distribution</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="alert alert-success mt-4">
+                <h5><i class="fas fa-check-circle me-2"></i>Summary</h5>
+                <p class="mb-0">Smart systems act as a bridge between technology and sustainability, enabling efficient resource use, reducing environmental impact, and supporting social and economic development. They are critical in achieving SDGs and building resilient, eco-friendly communities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5><i class="fas fa-seedling me-2"></i>SustainAI Education</h5>
+          <p class="mb-0">Comprehensive learning resources for smart and sustainable systems</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0">&copy; 2025 SustainAI. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Back to top button functionality
+    document.getElementById('backToTop').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Show/hide back to top button based on scroll position
+    window.addEventListener('scroll', function() {
+      const backToTopButton = document.getElementById('backToTop');
+      if (window.pageYOffset > 300) {
+        backToTopButton.style.display = 'flex';
+      } else {
+        backToTopButton.style.display = 'none';
+      }
+    });
+
+    // Initialize back to top button as hidden
+    document.getElementById('backToTop').style.display = 'none';
+  </script>
+</body>
+</html>
